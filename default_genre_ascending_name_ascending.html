@@ -1,0 +1,1995 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <title>Genre</title>
+    <link rel="manifest" href="manifest.webmanifest">
+	<meta name="viewport" content="width=device-width, initial-scale=0.5">
+	<style>
+h2:after,
+.cards .card figcaption,
+.cards .card:after {
+  position: absolute;
+}
+
+h2,
+h2 strong,
+.cards .card
+{
+  position: relative;
+}
+
+.cards {
+  display: flex;
+}
+
+h2,
+h2 strong,
+h2 span {
+  vertical-align: middle;
+}
+
+body {
+  background: #24282f;
+  font-family: 'Arial';
+}
+
+.wrapper {
+  padding: 15px;
+}
+
+h2 {
+  padding: 10px;
+  padding-left: 25px;
+  color: #ccc;
+  margin: 0;
+}
+
+h2 strong {
+  z-index: 2;
+  background: #24282f;
+  padding: 4px 8px;
+}
+
+h2 span {
+  font-size: 0.7em;
+  color: #aaa;
+  margin-left: 10px;
+}
+
+h2:after {
+  content: '';
+  z-index: 1;
+  bottom: 50%;
+  margin-bottom: -2px;
+  height: 2px;
+  left: 0;
+  right: 0;
+  background: #373d47;
+}
+
+.cards {
+  flex-flow: row wrap;
+}
+
+.cards .card {
+  margin: 20px;
+  width: 180px;
+  height: 270px;
+  overflow: hidden;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.8);
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+  transition: 0.3s;
+}
+
+.cards .card img {
+  width: 100%;
+  min-height: 100%;
+}
+
+.cards .card figcaption {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4px;
+  font-size: 16px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #DDD;
+  transition: 0.3s;
+}
+
+#h2jscript {
+  cursor:pointer;
+}
+
+.cards .card:hover,
+.cards .card:focus,
+.cards .card:active {
+  box-shadow: 0 8px 16px 3px rgba(0,0,0,0.6);
+  transform: translateY(-3px) scale(1.05) rotateX(15deg);
+}
+
+.cards .card:hover figcaption,
+.cards .card:focus figcaption,
+.cards .card:active figcaption {
+  transform: none;
+}
+
+.cards .card:hover:after,
+.cards .card:focus:after,
+.cards .card:active:after {
+  transform: rotate(25deg);
+  top: -40%;
+  opacity: 0.15;
+}
+
+.quicklinks {
+  display: flex;
+  flex-flow: row wrap;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.quicklink {
+  margin: 10px;
+}
+
+/* unvisited link */
+a:link {
+  color: #ccc;
+}
+/* visited link */
+a:visited {
+  color: #ccc;
+}
+/* mouse over link */
+a:hover {
+  color: #EEE;
+}
+/* selected link */
+a:active {
+  color: #ccc;
+}
+
+                                                       /* scrollbars W3C standard that is currently Firefox-only */
+* {
+  scrollbar-width: thin;                               /* small width */
+  scrollbar-color: #888 transparent;                   /* trackbar color + transparant background */
+}
+
+                                                       /* scrollbars on Chrome/Edge/Safari */
+*::-webkit-scrollbar {
+  width: 12px;                                         /* small width */
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;                             /* background color track */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #AAA;                              /* background */
+  border-radius: 20px;                                 /* rounded corner, border */
+  border: 3px solid #888;                              /* add the border */
+}
+
+.Menu {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+#BackTopButton {
+  display: none; /* Hidden by default */
+  position: fixed; /* Fixed/sticky position */
+  bottom: 20px; /* Place the button at the bottom of the page */
+  right: 30px; /* Place the button 30px from the right */
+  z-index: 99; /* Make sure it does not overlap */
+  border: none; /* Remove borders */
+  outline: none; /* Remove outline */
+  background-color: red; /* Set a background color */
+  color: white; /* Text color */
+  cursor: pointer; /* Add a mouse pointer on hover */
+  padding: 15px; /* Some padding */
+  border-radius: 10px; /* Rounded corners */
+  font-size: 20px; /* Increase font size */
+}
+
+.MenuButton {
+  border: none; /* Remove borders */
+  outline: none; /* Remove outline */
+  background-color: #555;/* Set a background color */
+  color: #ccc; /* Text color */
+  padding: 5px; /* Some padding */
+  border-radius: 4px; /* Rounded corners */
+  font-size: 20px;/* Increase font size */
+  margin-top: 10px;
+  margin-left: 15px;
+  cursor:pointer;
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+  text-decoration: none;
+}
+
+.MenuButton:hover {
+  background-color: #666; /* Add a dark-grey background on hover */
+  color: #eee; /* Text color */
+}
+
+#BackTopButton:hover {
+  background-color: #555; /* Add a dark-grey background on hover */
+}
+
+input{
+  display: block;
+  background: #fff;
+  padding: .6rem;
+  border-radius: 0.3rem;
+  width: 300px;
+  border: 0.1rem solid #BDBDBD;
+  outline: none;
+  height: 1rem;
+}
+
+input:hover{
+	border: 0.1rem solid #0F52BA !important;
+}
+
+#searchbutton{
+  display: block;
+  background: #fff;
+  padding: .6rem;
+  border-radius: 0.3rem;
+  width: 175px;
+  border: 0.1rem solid #BDBDBD;
+  outline: none;
+  height: 2rem;
+}
+
+#searchbutton:hover{
+	border: 0.1rem solid #0F52BA !important;
+}
+    </style>
+   <script>
+	function search() {
+		var input, filter, games, game, cards, card, i, j, txtValue, wrapper, quicklinks, quicklink, quicklinkid, needhide, numvisible, quicklinklinks;
+		input = document.getElementById("search");
+		filter = input.value.toUpperCase();
+
+		wrapper = document.getElementById("wrapper");
+		parentElement = wrapper.parentElement;
+		fragment = document.createDocumentFragment();
+		fragment.appendChild(wrapper.cloneNode(true));
+		wrapper.remove();
+		games = fragment.childNodes[0].getElementsByTagName("figcaption");
+		i = games.length - 1;
+		while (i >= 0) {
+			game = games[i];
+			txtValue = game.innerText;
+			if (txtValue.toUpperCase().indexOf(filter) > -1) {
+				game.parentElement.parentElement.style.display = "";
+			} else {
+				game.parentElement.parentElement.style.display = "none";
+			}
+			i--;
+		}
+		
+		quicklinks = fragment.childNodes[0].querySelectorAll("div[id^='quicklink-']")
+		i = quicklinks.length - 1;
+		while (i >= 0) {
+			quicklink = quicklinks[i];
+			quicklinkid = quicklink.id;
+			cards = fragment.getElementById(quicklinkid.replace("quicklink-", ""));
+			needhide = true;
+			if(cards)
+			{
+			
+				j = cards.children.length -1
+				numvisible = 0;
+				while (j >= 0)
+				{
+					if (cards.children[j].style.display == "")
+					{
+						needhide = false;
+						numvisible++;
+					}
+					j--;
+				}
+				
+				quicklinklinks = fragment.childNodes[0].querySelectorAll("a[href=\"#" + quicklinkid.replace(/["\\]/g, '\\$&') + "\"]")
+				if (needhide)
+				{
+					quicklink.style.display = "none";
+					cards.style.display = "none";
+					if (quicklinklinks.length == 1)
+					{
+						quicklink.children[0].children[0].innerHTML = "&#x25BA;";
+						quicklink.children[0].children[0].style.color = "#790000";
+						quicklink.children[0].children[1].children[0].innerText = "( " + numvisible.toString() + " )"
+						quicklinklinks[0].style.display = "none";
+					}
+				} else {
+					quicklink.style.display = "";					
+					cards.style.display = "";
+					if (quicklinklinks.length == 1)
+					{
+						quicklink.children[0].children[0].innerHTML = "&#x25BC;";
+						quicklink.children[0].children[0].style.color = "#007962";
+						quicklink.children[0].children[1].children[0].innerText = "( " + numvisible.toString() + " )";
+						quicklinklinks[0].style.display = "";
+					}
+				}
+			}
+			i--;
+		}
+		
+		parentElement.appendChild(fragment.childNodes[0]);
+		
+		//have to renable this
+		const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+		observer.observe();
+		
+		// Get the input field
+		var input = document.getElementById("search");
+
+		// Execute a function when the user releases a key on the keyboard
+		input.addEventListener("keyup", function(event) {
+		  // Number 13 is the "Enter" key on the keyboard
+		  if (event.keyCode === 13) {
+			// Cancel the default action, if needed
+			event.preventDefault();
+			// Trigger the button element with a click
+			document.getElementById("searchbutton").click();
+		  }
+		});
+	}
+  </script>
+  </head>
+  <body>
+    <button onclick="topFunction()" id="BackTopButton" title="Go to top">Top</button>
+    <div class="wrapper" id="wrapper">
+      <h2><strong>MAIN MENU - Genre<span>(Genre ascending / Name ascending)</span></strong></h2>
+      <div class="Menu"><a Class="MenuButton" href="index.html">Name ▲</A><a Class="MenuButton" href="default_releaseyear_descending_name_ascending.html">Release Year ▼</A><a Class="MenuButton" href="default_communityscore_descending_name_ascending.html">Community Score ▼</A><a Class="MenuButton" href="default_criticscore_descending_name_ascending.html">Critic Score ▼</A><a Class="MenuButton" href="default_genre_ascending_name_ascending.html">Genre ▲</A><a Class="MenuButton" href="default_developer_ascending_name_ascending.html">Developer ▲</A><a Class="MenuButton" href="default_publisher_ascending_name_ascending.html">Publisher ▲</A><a Class="MenuButton" href="default_serie_ascending_name_ascending.html">Series ▲</A></div>
+      <h2><strong>Search</strong></h2><input type="text" id="search" placeholder="Type in a game name to search"><br/><button onclick="search()" id="searchbutton">Search</button>
+      <h2><strong>Quick Links</strong></h2>
+	  <div class="quicklinks"><a class="quicklink" href="#quicklink-None">None</A><a class="quicklink" href="#quicklink-Action">Action</A><a class="quicklink" href="#quicklink-Adventure">Adventure</A><a class="quicklink" href="#quicklink-Arcade">Arcade</A><a class="quicklink" href="#quicklink-Battle">Battle</A><a class="quicklink" href="#quicklink-Beat &#39;Em Up">Beat &#39;Em Up</A><a class="quicklink" href="#quicklink-Card">Card</A><a class="quicklink" href="#quicklink-Card &amp; Board Game">Card &amp; Board Game</A><a class="quicklink" href="#quicklink-Casual">Casual</A><a class="quicklink" href="#quicklink-Compilation">Compilation</A><a class="quicklink" href="#quicklink-Dungeon Crawler">Dungeon Crawler</A><a class="quicklink" href="#quicklink-Episodic">Episodic</A><a class="quicklink" href="#quicklink-Fighting">Fighting</A><a class="quicklink" href="#quicklink-First-Person">First-Person</A><a class="quicklink" href="#quicklink-Hack and slash/Beat &#39;em up">Hack and slash/Beat &#39;em up</A><a class="quicklink" href="#quicklink-Horror">Horror</A><a class="quicklink" href="#quicklink-Indie">Indie</A><a class="quicklink" href="#quicklink-Metroidvania">Metroidvania</A><a class="quicklink" href="#quicklink-Pinball">Pinball</A><a class="quicklink" href="#quicklink-Platform">Platform</A><a class="quicklink" href="#quicklink-Platformer">Platformer</A><a class="quicklink" href="#quicklink-Point-and-click">Point-and-click</A><a class="quicklink" href="#quicklink-Puzzle">Puzzle</A><a class="quicklink" href="#quicklink-Quiz/Trivia">Quiz/Trivia</A><a class="quicklink" href="#quicklink-Racing">Racing</A><a class="quicklink" href="#quicklink-Remaster">Remaster</A><a class="quicklink" href="#quicklink-Roguelike">Roguelike</A><a class="quicklink" href="#quicklink-Role-playing (RPG)">Role-playing (RPG)</A><a class="quicklink" href="#quicklink-RPG">RPG</A><a class="quicklink" href="#quicklink-SHMUP">SHMUP</A><a class="quicklink" href="#quicklink-Shooter">Shooter</A><a class="quicklink" href="#quicklink-Simulator">Simulator</A><a class="quicklink" href="#quicklink-Sport">Sport</A><a class="quicklink" href="#quicklink-Strategy">Strategy</A><a class="quicklink" href="#quicklink-Visual Novel">Visual Novel</A></div>
+      <div id="quicklink-None"><h2 id="h2jscript" onclick="ShowHide('None')"><strong id="eye-None" style="color: #007962;">&#x25BC;</strong><strong>None<span>( 1 )</span></strong></h2></div>
+<div id="None" class="cards">
+<figure class="card">
+  <a href="ac840fb5-6fa2-4d13-a9c8-f599c392d4da.html">
+  <img class="lozad" data-src="ac840fb5-6fa2-4d13-a9c8-f599c392d4da/b51d523d-18c5-4646-ba55-a5c67a58c904.jpg"/>
+  <figcaption>Arcade! Classic Arcade Pack</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Action"><h2 id="h2jscript" onclick="ShowHide('Action')"><strong id="eye-Action" style="color: #007962;">&#x25BC;</strong><strong>Action<span>( 24 )</span></strong></h2></div>
+<div id="Action" class="cards">
+<figure class="card">
+  <a href="39dab733-53b7-4fd1-ac51-779a607e3fa9.html">
+  <img class="lozad" data-src="39dab733-53b7-4fd1-ac51-779a607e3fa9/7a34b00e-dc2b-4d9c-8638-17ba51b224cb.jpg"/>
+  <figcaption>Atari Arcade Hits - Volume 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2ec248cf-c1ca-4774-9260-0efba992eca9.html">
+  <img class="lozad" data-src="2ec248cf-c1ca-4774-9260-0efba992eca9/4d29164c-d680-43d4-98b4-107b8cc9727a.jpg"/>
+  <figcaption>Capcom Beat &#39;Em Up Bundle</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="a818f3a3-1111-491f-a70b-a2636d8927d1.html">
+  <img class="lozad" data-src="a818f3a3-1111-491f-a70b-a2636d8927d1/951b2873-74a5-49b0-a7cf-75ee053d5386.jpg"/>
+  <figcaption>Castlevania Advance Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="89738ff2-6823-4c90-8e38-ede5512ca5e3.html">
+  <img class="lozad" data-src="89738ff2-6823-4c90-8e38-ede5512ca5e3/1b20599d-cb7e-459a-a0b3-1ec223428a89.jpg"/>
+  <figcaption>Castlevania Anniversary Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="84065abf-9db1-48e9-89b8-855fbab4e0c6.html">
+  <img class="lozad" data-src="84065abf-9db1-48e9-89b8-855fbab4e0c6/835aad53-1935-4f7f-9541-5f4fb88bda66.jpg"/>
+  <figcaption>Contra Anniversary Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="fc9ee3ae-eb42-45b4-b3e9-65b7d844d69b.html">
+  <img class="lozad" data-src="fc9ee3ae-eb42-45b4-b3e9-65b7d844d69b/ca235cad-14c8-4f38-9f5b-601b18166ae0.jpg"/>
+  <figcaption>DOOM + DOOM II</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="aea055b7-dd1c-4434-bd17-bc374aefd78e.html">
+  <img class="lozad" data-src="aea055b7-dd1c-4434-bd17-bc374aefd78e/fcf6e6de-68ef-4bc5-9017-3cdda1830c2e.jpg"/>
+  <figcaption>Evoland Legendary Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f.html">
+  <img class="lozad" data-src="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f/d1099741-ac40-4764-95f9-eeedbc0a40eb.jpg"/>
+  <figcaption>FATE - Reawakened</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="5d0fa1fd-adee-44e6-a727-8a21cc3e988b.html">
+  <img class="lozad" data-src="5d0fa1fd-adee-44e6-a727-8a21cc3e988b/96a87767-bcc4-453f-95a5-2bff969b3008.jpg"/>
+  <figcaption>Heretic + Hexen</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="477f07a4-5283-46af-adcd-f0fac53b3858.html">
+  <img class="lozad" data-src="477f07a4-5283-46af-adcd-f0fac53b3858/5008dc01-c920-4762-8ed7-de476fa2e6ba.jpg"/>
+  <figcaption>Kung Fury: Street Rage - Ultimate Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="77aba462-26fa-40ae-84d8-9ef5d21e6c23.html">
+  <img class="lozad" data-src="77aba462-26fa-40ae-84d8-9ef5d21e6c23/f7f744d2-6636-444a-8d9b-7cd0bb715971.jpg"/>
+  <figcaption>Mega Man Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="40e64bfc-f397-4af6-8bad-2f738f6f13d0.html">
+  <img class="lozad" data-src="40e64bfc-f397-4af6-8bad-2f738f6f13d0/7b598a0f-fc4c-4017-9ac6-117f2633766f.jpg"/>
+  <figcaption>Mega Man Legacy Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="fc1f37aa-536b-4ddf-9bfe-629a3abe2b87.html">
+  <img class="lozad" data-src="fc1f37aa-536b-4ddf-9bfe-629a3abe2b87/02299041-e100-4817-a48f-5a345ec2b086.jpg"/>
+  <figcaption>Mega Man Zero/ZX: Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="e50b4b72-6a08-44fa-9063-83174d33ee07.html">
+  <img class="lozad" data-src="e50b4b72-6a08-44fa-9063-83174d33ee07/0d9adafd-c368-430c-b4c9-9e6a26b350fe.jpg"/>
+  <figcaption>Mighty Switch Force! Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="440ba6bb-f8dc-47e6-9707-c43f9b711ba8.html">
+  <img class="lozad" data-src="440ba6bb-f8dc-47e6-9707-c43f9b711ba8/cc570f3c-ec36-44a4-84b0-3977e4178767.jpg"/>
+  <figcaption>PAC-MAN MUSEUM+</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="5e1d9ab2-039d-4887-99e7-fe56b6c54ed6.html">
+  <img class="lozad" data-src="5e1d9ab2-039d-4887-99e7-fe56b6c54ed6/4c9a1647-ee90-485b-88c3-3626d287969b.jpg"/>
+  <figcaption>SNK 40th Anniversary Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b6f31936-dba6-4f76-9dd7-dc273f8891df.html">
+  <img class="lozad" data-src="b6f31936-dba6-4f76-9dd7-dc273f8891df/1c85d2f6-9759-44cd-ba38-6f681b30caaf.jpg"/>
+  <figcaption>Swords &amp; Souls Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea.html">
+  <img class="lozad" data-src="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea/5b0eebcd-f3a4-472c-b8e9-fa49dc6d6e1f.jpg"/>
+  <figcaption>Swords and Sandals Classic Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="a83bb1d4-6b41-49b8-87ce-46410f061116.html">
+  <img class="lozad" data-src="a83bb1d4-6b41-49b8-87ce-46410f061116/9dde189d-547f-45f7-a835-9b055fb48e75.jpg"/>
+  <figcaption>Teenage Mutant Ninja Turtles - The Cowabunga Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="f00d7881-9aaa-48e9-80a0-cdbc4748e64f.html">
+  <img class="lozad" data-src="f00d7881-9aaa-48e9-80a0-cdbc4748e64f/ae3114b0-157b-4074-8996-c80ed49e132d.jpg"/>
+  <figcaption>The Disney Afternoon Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="469f8fd2-3f2b-4838-b714-bfc5d59826de.html">
+  <img class="lozad" data-src="469f8fd2-3f2b-4838-b714-bfc5d59826de/0e82e126-603e-43ff-92ba-40906ef13674.jpg"/>
+  <figcaption>The Last Stand Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="a5413055-96ad-452f-9e80-fcc0d1ae3760.html">
+  <img class="lozad" data-src="a5413055-96ad-452f-9e80-fcc0d1ae3760/f7c16d19-48a3-4ab8-80f1-04ca6fa70334.jpg"/>
+  <figcaption>UFO 50</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="aedd32b9-1aad-40b2-95e7-e2652a5a760a.html">
+  <img class="lozad" data-src="aedd32b9-1aad-40b2-95e7-e2652a5a760a/7e8525ed-d961-4c60-80d0-904302f58f1c.jpg"/>
+  <figcaption>VISCO Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="cf799ed1-32cd-40f3-8c9d-61a2a4ea84b5.html">
+  <img class="lozad" data-src="cf799ed1-32cd-40f3-8c9d-61a2a4ea84b5/fab78528-cdf2-40c2-b238-52d3553ec4c1.jpg"/>
+  <figcaption>Zombies Ate My Neighbors and Ghoul Patrol</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Adventure"><h2 id="h2jscript" onclick="ShowHide('Adventure')"><strong id="eye-Adventure" style="color: #007962;">&#x25BC;</strong><strong>Adventure<span>( 25 )</span></strong></h2></div>
+<div id="Adventure" class="cards">
+<figure class="card">
+  <a href="1fdaabfc-5ff1-45a5-96b3-30557a934057.html">
+  <img class="lozad" data-src="1fdaabfc-5ff1-45a5-96b3-30557a934057/cc3e8225-7203-4e29-99bb-3ce1be7d803e.jpg"/>
+  <figcaption>8-bit Adventure Anthology: Volume I</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="7ae59e21-32fe-4de0-b968-0c7a69a46807.html">
+  <img class="lozad" data-src="7ae59e21-32fe-4de0-b968-0c7a69a46807/73e5f06d-768e-4e1c-b4b2-713468dabcb3.jpg"/>
+  <figcaption>A Boy and His Blob - Retro Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="23b481d7-ec1a-4e16-8e45-949a46440f16.html">
+  <img class="lozad" data-src="23b481d7-ec1a-4e16-8e45-949a46440f16/c9c5bf48-7ad4-4990-bebc-460fcc250e15.jpg"/>
+  <figcaption>Atari Vault</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2f712324-97fa-448f-aec2-47a76e40d9db.html">
+  <img class="lozad" data-src="2f712324-97fa-448f-aec2-47a76e40d9db/e94eab8e-dc89-4536-980f-5edab5dd1c9a.jpg"/>
+  <figcaption>Cube Escape Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="f06b73f2-daed-401f-91d2-01ff6755d243.html">
+  <img class="lozad" data-src="f06b73f2-daed-401f-91d2-01ff6755d243/639d29db-700f-4f2f-ab48-783f189333b5.jpg"/>
+  <figcaption>Disney Classic Games Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="773bb187-d133-4ec0-a0a8-fafd22e6d362.html">
+  <img class="lozad" data-src="773bb187-d133-4ec0-a0a8-fafd22e6d362/eb5382fb-a527-41ba-b3af-918407a5cb5e.jpg"/>
+  <figcaption>Dragon&#39;s Lair Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="aea055b7-dd1c-4434-bd17-bc374aefd78e.html">
+  <img class="lozad" data-src="aea055b7-dd1c-4434-bd17-bc374aefd78e/fcf6e6de-68ef-4bc5-9017-3cdda1830c2e.jpg"/>
+  <figcaption>Evoland Legendary Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="376679d6-0f87-418d-9e0b-636493f0f90a.html">
+  <img class="lozad" data-src="376679d6-0f87-418d-9e0b-636493f0f90a/f5ac3527-4cf3-45e0-bcf8-d0e7ba4869f7.jpg"/>
+  <figcaption>Faith: The Unholy Trinity</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f.html">
+  <img class="lozad" data-src="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f/d1099741-ac40-4764-95f9-eeedbc0a40eb.jpg"/>
+  <figcaption>FATE - Reawakened</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="5d0fa1fd-adee-44e6-a727-8a21cc3e988b.html">
+  <img class="lozad" data-src="5d0fa1fd-adee-44e6-a727-8a21cc3e988b/96a87767-bcc4-453f-95a5-2bff969b3008.jpg"/>
+  <figcaption>Heretic + Hexen</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="e3a96322-db21-4825-96b4-462060647016.html">
+  <img class="lozad" data-src="e3a96322-db21-4825-96b4-462060647016/d15e2d40-a1de-4daa-8f47-a5952a57a8c2.jpg"/>
+  <figcaption>Kirby Super Star</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="c92dc145-6478-43ff-ba23-de9817c92763.html">
+  <img class="lozad" data-src="c92dc145-6478-43ff-ba23-de9817c92763/e522408a-0cc0-44a5-9e43-03d517450e09.jpg"/>
+  <figcaption>Metal Slug Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d7ad31c7-afa3-41d3-a643-6a1f86248b39.html">
+  <img class="lozad" data-src="d7ad31c7-afa3-41d3-a643-6a1f86248b39/038d10fb-ce97-45c3-8baf-e6cbf7487db8.jpg"/>
+  <figcaption>Sega Smash Pack</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2e04baf9-92e5-4a28-aaa6-e1644693932b.html">
+  <img class="lozad" data-src="2e04baf9-92e5-4a28-aaa6-e1644693932b/d6332a33-1904-46c2-b544-0540bd50418a.jpg"/>
+  <figcaption>Sega Smash Pack 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="4f390a37-82c4-497f-8608-43494eb2e5a4.html">
+  <img class="lozad" data-src="4f390a37-82c4-497f-8608-43494eb2e5a4/bc3994b6-1bd7-4c65-9228-198af6a25693.jpg"/>
+  <figcaption>Sorcery! Parts 1 &amp; 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b6f31936-dba6-4f76-9dd7-dc273f8891df.html">
+  <img class="lozad" data-src="b6f31936-dba6-4f76-9dd7-dc273f8891df/1c85d2f6-9759-44cd-ba38-6f681b30caaf.jpg"/>
+  <figcaption>Swords &amp; Souls Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea.html">
+  <img class="lozad" data-src="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea/5b0eebcd-f3a4-472c-b8e9-fa49dc6d6e1f.jpg"/>
+  <figcaption>Swords and Sandals Classic Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0d454e8-45ca-44ab-a5fd-6b759ef701f3.html">
+  <img class="lozad" data-src="b0d454e8-45ca-44ab-a5fd-6b759ef701f3/3bd22c51-d716-4c0f-8e42-008de038e236.jpg"/>
+  <figcaption>The Alto Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d5df3788-60f0-42fd-944e-635da9eccc2e.html">
+  <img class="lozad" data-src="d5df3788-60f0-42fd-944e-635da9eccc2e/3ce0c23e-0d89-41a1-b247-d058ce8ebd0f.jpg"/>
+  <figcaption>The Elephant Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="615be88c-8320-4d1e-8d47-1366349ceb53.html">
+  <img class="lozad" data-src="615be88c-8320-4d1e-8d47-1366349ceb53/cbbc2a06-c4ed-4214-90de-c7eb11bcf0f4.jpg"/>
+  <figcaption>The Gateway Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="469f8fd2-3f2b-4838-b714-bfc5d59826de.html">
+  <img class="lozad" data-src="469f8fd2-3f2b-4838-b714-bfc5d59826de/0e82e126-603e-43ff-92ba-40906ef13674.jpg"/>
+  <figcaption>The Last Stand Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="442a24a8-93e8-49e9-9855-eb9e97524957.html">
+  <img class="lozad" data-src="442a24a8-93e8-49e9-9855-eb9e97524957/03efec6f-0061-4718-af18-a7b3145bb613.jpg"/>
+  <figcaption>Tomb Raider I•II•III Remastered</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="cfeffaa5-4ff4-4468-96cb-2282b12258fa.html">
+  <img class="lozad" data-src="cfeffaa5-4ff4-4468-96cb-2282b12258fa/caf84349-c510-463d-badb-92005d08986d.jpg"/>
+  <figcaption>Tomb Raider IV•V•VI Remastered</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Arcade"><h2 id="h2jscript" onclick="ShowHide('Arcade')"><strong id="eye-Arcade" style="color: #007962;">&#x25BC;</strong><strong>Arcade<span>( 27 )</span></strong></h2></div>
+<div id="Arcade" class="cards">
+<figure class="card">
+  <a href="92c698a0-8d7b-4cf0-8a7f-9dd6e5616004.html">
+  <img class="lozad" data-src="92c698a0-8d7b-4cf0-8a7f-9dd6e5616004/65bd3717-d4aa-41a6-93cb-4846179f0e20.jpg"/>
+  <figcaption>Anniversary Collection Arcade Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b6f09667-996c-4d53-acfd-bef208cf82b4.html">
+  <img class="lozad" data-src="b6f09667-996c-4d53-acfd-bef208cf82b4/1c27df41-2f61-4518-ab83-460bfd09f63d.jpg"/>
+  <figcaption>Arcade&#39;s Greatest Hits: The Atari Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="bc4eca65-c9cd-45a5-9e8c-d4cfd07a3114.html">
+  <img class="lozad" data-src="bc4eca65-c9cd-45a5-9e8c-d4cfd07a3114/42412e66-3efb-4175-8339-65a571e845a5.jpg"/>
+  <figcaption>Atari 50: The Anniversary Celebration</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="966d7517-0111-42bf-9034-2beb844b6e00.html">
+  <img class="lozad" data-src="966d7517-0111-42bf-9034-2beb844b6e00/f471ed12-567c-4b8b-9d0c-b70d84921767.jpg"/>
+  <figcaption>Atari Arcade Hits: Volume 1</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ab317ba9-67cf-4984-8b46-91749f0c2e57.html">
+  <img class="lozad" data-src="ab317ba9-67cf-4984-8b46-91749f0c2e57/a4efd515-fadf-48e9-a66a-19f735d48c9e.jpg"/>
+  <figcaption>Blizzard Arcade Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d9d4b36a-58ab-4378-bcf3-d1f7d8c99f70.html">
+  <img class="lozad" data-src="d9d4b36a-58ab-4378-bcf3-d1f7d8c99f70/c71863a6-408f-4746-a535-6731f4f54da2.jpg"/>
+  <figcaption>Capcom Fighting Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="7c426c3e-2806-4830-89bb-edde6f8992d6.html">
+  <img class="lozad" data-src="7c426c3e-2806-4830-89bb-edde6f8992d6/7638fda8-019f-4b8d-8f14-e7f7c75f0a62.jpg"/>
+  <figcaption>Capcom Fighting Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="f06b73f2-daed-401f-91d2-01ff6755d243.html">
+  <img class="lozad" data-src="f06b73f2-daed-401f-91d2-01ff6755d243/639d29db-700f-4f2f-ab48-783f189333b5.jpg"/>
+  <figcaption>Disney Classic Games Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="9c712c61-c430-4960-9bb3-6b8c8fef1b75.html">
+  <img class="lozad" data-src="9c712c61-c430-4960-9bb3-6b8c8fef1b75/118952c6-4b4b-42d0-9a14-7bf67f782ddf.jpg"/>
+  <figcaption>Double Dragon Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="773bb187-d133-4ec0-a0a8-fafd22e6d362.html">
+  <img class="lozad" data-src="773bb187-d133-4ec0-a0a8-fafd22e6d362/eb5382fb-a527-41ba-b3af-918407a5cb5e.jpg"/>
+  <figcaption>Dragon&#39;s Lair Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="477f07a4-5283-46af-adcd-f0fac53b3858.html">
+  <img class="lozad" data-src="477f07a4-5283-46af-adcd-f0fac53b3858/5008dc01-c920-4762-8ed7-de476fa2e6ba.jpg"/>
+  <figcaption>Kung Fury: Street Rage - Ultimate Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="74801417-5106-42a4-bdac-14dc463746e0.html">
+  <img class="lozad" data-src="74801417-5106-42a4-bdac-14dc463746e0/a2e0a06d-0dec-4acd-bf60-da088f64fbbb.png"/>
+  <figcaption>MARVEL vs. CAPCOM Fighting Collection: Arcade Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="90d9ad4c-5e32-4f0d-8d6e-759b36137547.html">
+  <img class="lozad" data-src="90d9ad4c-5e32-4f0d-8d6e-759b36137547/0487c3c3-0da2-4016-b38f-4e1cd054d3e4.jpg"/>
+  <figcaption>Namco Museum 50th Anniversary</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="e1f430cf-a332-461e-9aeb-39b3c6012863.html">
+  <img class="lozad" data-src="e1f430cf-a332-461e-9aeb-39b3c6012863/73a879fb-e459-4029-a772-5c3f96032694.jpg"/>
+  <figcaption>Namco Museum Archives Volume 1</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="f48693b0-9d9b-4700-b97c-63500a7b2d0e.html">
+  <img class="lozad" data-src="f48693b0-9d9b-4700-b97c-63500a7b2d0e/259e0e02-c183-47a1-aaf5-47232c2fe07f.jpg"/>
+  <figcaption>Namco Museum Archives Volume 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b053f324-5216-45fc-8db3-9bdd4b795139.html">
+  <img class="lozad" data-src="b053f324-5216-45fc-8db3-9bdd4b795139/11edd1f4-e000-454e-be33-2880b080327e.jpg"/>
+  <figcaption>Raiden Legacy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b97ef980-145f-49a8-9856-745ab7991386.html">
+  <img class="lozad" data-src="b97ef980-145f-49a8-9856-745ab7991386/45cc8f46-4582-48a1-b4f6-193e83b46892.jpg"/>
+  <figcaption>Rocket Knight Adventures: Re-Sparked</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="be7522fc-7a97-4438-ad0b-ff738e30ba61.html">
+  <img class="lozad" data-src="be7522fc-7a97-4438-ad0b-ff738e30ba61/f5538cf8-60c1-4271-9e5e-18c7533849d7.jpg"/>
+  <figcaption>Sega Genesis Classic Collection: Gold Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d7ad31c7-afa3-41d3-a643-6a1f86248b39.html">
+  <img class="lozad" data-src="d7ad31c7-afa3-41d3-a643-6a1f86248b39/038d10fb-ce97-45c3-8baf-e6cbf7487db8.jpg"/>
+  <figcaption>Sega Smash Pack</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2e04baf9-92e5-4a28-aaa6-e1644693932b.html">
+  <img class="lozad" data-src="2e04baf9-92e5-4a28-aaa6-e1644693932b/d6332a33-1904-46c2-b544-0540bd50418a.jpg"/>
+  <figcaption>Sega Smash Pack 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="95ca602b-08e7-443a-85af-053e2ae8aa72.html">
+  <img class="lozad" data-src="95ca602b-08e7-443a-85af-053e2ae8aa72/0027ff25-f694-402f-8a4a-cf1511195af1.jpg"/>
+  <figcaption>Super Technos World: River City &amp; Arcade Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0d454e8-45ca-44ab-a5fd-6b759ef701f3.html">
+  <img class="lozad" data-src="b0d454e8-45ca-44ab-a5fd-6b759ef701f3/3bd22c51-d716-4c0f-8e42-008de038e236.jpg"/>
+  <figcaption>The Alto Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d5df3788-60f0-42fd-944e-635da9eccc2e.html">
+  <img class="lozad" data-src="d5df3788-60f0-42fd-944e-635da9eccc2e/3ce0c23e-0d89-41a1-b247-d058ce8ebd0f.jpg"/>
+  <figcaption>The Elephant Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="98ba5494-4a4e-42e9-85e1-45d048db7c26.html">
+  <img class="lozad" data-src="98ba5494-4a4e-42e9-85e1-45d048db7c26/cba65786-5850-4444-bcbd-18f7fdb9bda3.jpg"/>
+  <figcaption>Williams Arcade&#39;s Greatest Hits</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Battle"><h2 id="h2jscript" onclick="ShowHide('Battle')"><strong id="eye-Battle" style="color: #007962;">&#x25BC;</strong><strong>Battle<span>( 1 )</span></strong></h2></div>
+<div id="Battle" class="cards">
+<figure class="card">
+  <a href="31ae8f46-624b-4cb4-86d7-cda100012f6d.html">
+  <img class="lozad" data-src="31ae8f46-624b-4cb4-86d7-cda100012f6d/f6c98e99-ad6e-4e0b-a74c-00accfbc4058.jpg"/>
+  <figcaption>Yu-Gi-Oh! Early Days Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Beat &#39;Em Up"><h2 id="h2jscript" onclick="ShowHide('Beat &#39;Em Up')"><strong id="eye-Beat &#39;Em Up" style="color: #007962;">&#x25BC;</strong><strong>Beat &#39;Em Up<span>( 1 )</span></strong></h2></div>
+<div id="Beat &#39;Em Up" class="cards">
+<figure class="card">
+  <a href="2ec248cf-c1ca-4774-9260-0efba992eca9.html">
+  <img class="lozad" data-src="2ec248cf-c1ca-4774-9260-0efba992eca9/4d29164c-d680-43d4-98b4-107b8cc9727a.jpg"/>
+  <figcaption>Capcom Beat &#39;Em Up Bundle</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Card"><h2 id="h2jscript" onclick="ShowHide('Card')"><strong id="eye-Card" style="color: #007962;">&#x25BC;</strong><strong>Card<span>( 1 )</span></strong></h2></div>
+<div id="Card" class="cards">
+<figure class="card">
+  <a href="31ae8f46-624b-4cb4-86d7-cda100012f6d.html">
+  <img class="lozad" data-src="31ae8f46-624b-4cb4-86d7-cda100012f6d/f6c98e99-ad6e-4e0b-a74c-00accfbc4058.jpg"/>
+  <figcaption>Yu-Gi-Oh! Early Days Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Card &amp; Board Game"><h2 id="h2jscript" onclick="ShowHide('Card &amp; Board Game')"><strong id="eye-Card &amp; Board Game" style="color: #007962;">&#x25BC;</strong><strong>Card &amp; Board Game<span>( 2 )</span></strong></h2></div>
+<div id="Card &amp; Board Game" class="cards">
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="3a9e069a-13a9-4584-b185-fc8c3528254d.html">
+  <img class="lozad" data-src="3a9e069a-13a9-4584-b185-fc8c3528254d/361db395-ccd9-4c8e-b242-f95cc6269722.jpg"/>
+  <figcaption>Neogeo Pocket Color Selection Vol.2</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Casual"><h2 id="h2jscript" onclick="ShowHide('Casual')"><strong id="eye-Casual" style="color: #007962;">&#x25BC;</strong><strong>Casual<span>( 1 )</span></strong></h2></div>
+<div id="Casual" class="cards">
+<figure class="card">
+  <a href="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea.html">
+  <img class="lozad" data-src="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea/5b0eebcd-f3a4-472c-b8e9-fa49dc6d6e1f.jpg"/>
+  <figcaption>Swords and Sandals Classic Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Compilation"><h2 id="h2jscript" onclick="ShowHide('Compilation')"><strong id="eye-Compilation" style="color: #007962;">&#x25BC;</strong><strong>Compilation<span>( 29 )</span></strong></h2></div>
+<div id="Compilation" class="cards">
+<figure class="card">
+  <a href="7ae59e21-32fe-4de0-b968-0c7a69a46807.html">
+  <img class="lozad" data-src="7ae59e21-32fe-4de0-b968-0c7a69a46807/73e5f06d-768e-4e1c-b4b2-713468dabcb3.jpg"/>
+  <figcaption>A Boy and His Blob - Retro Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2ec248cf-c1ca-4774-9260-0efba992eca9.html">
+  <img class="lozad" data-src="2ec248cf-c1ca-4774-9260-0efba992eca9/4d29164c-d680-43d4-98b4-107b8cc9727a.jpg"/>
+  <figcaption>Capcom Beat &#39;Em Up Bundle</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="a818f3a3-1111-491f-a70b-a2636d8927d1.html">
+  <img class="lozad" data-src="a818f3a3-1111-491f-a70b-a2636d8927d1/951b2873-74a5-49b0-a7cf-75ee053d5386.jpg"/>
+  <figcaption>Castlevania Advance Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="89738ff2-6823-4c90-8e38-ede5512ca5e3.html">
+  <img class="lozad" data-src="89738ff2-6823-4c90-8e38-ede5512ca5e3/1b20599d-cb7e-459a-a0b3-1ec223428a89.jpg"/>
+  <figcaption>Castlevania Anniversary Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="4e692ec7-30fa-451e-b35f-e8b0fd9d2d30.html">
+  <img class="lozad" data-src="4e692ec7-30fa-451e-b35f-e8b0fd9d2d30/61af60f6-2c81-4457-b1f6-3459d77396a1.jpg"/>
+  <figcaption>Castlevania Dominus Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="84065abf-9db1-48e9-89b8-855fbab4e0c6.html">
+  <img class="lozad" data-src="84065abf-9db1-48e9-89b8-855fbab4e0c6/835aad53-1935-4f7f-9541-5f4fb88bda66.jpg"/>
+  <figcaption>Contra Anniversary Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="aea055b7-dd1c-4434-bd17-bc374aefd78e.html">
+  <img class="lozad" data-src="aea055b7-dd1c-4434-bd17-bc374aefd78e/fcf6e6de-68ef-4bc5-9017-3cdda1830c2e.jpg"/>
+  <figcaption>Evoland Legendary Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="64cf0095-962e-4b42-9817-8d7cb0271e61.html">
+  <img class="lozad" data-src="64cf0095-962e-4b42-9817-8d7cb0271e61/903eff19-460a-4515-aa01-ba3372e9969f.jpg"/>
+  <figcaption>ExZeus - The Complete Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f.html">
+  <img class="lozad" data-src="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f/d1099741-ac40-4764-95f9-eeedbc0a40eb.jpg"/>
+  <figcaption>FATE - Reawakened</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="15660b2e-4938-4d76-a07a-3c7290aadc22.html">
+  <img class="lozad" data-src="15660b2e-4938-4d76-a07a-3c7290aadc22/eb9b758a-036a-4e43-9de1-2cb95849120b.jpg"/>
+  <figcaption>Gradius Origins</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="5d0fa1fd-adee-44e6-a727-8a21cc3e988b.html">
+  <img class="lozad" data-src="5d0fa1fd-adee-44e6-a727-8a21cc3e988b/96a87767-bcc4-453f-95a5-2bff969b3008.jpg"/>
+  <figcaption>Heretic + Hexen</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="74801417-5106-42a4-bdac-14dc463746e0.html">
+  <img class="lozad" data-src="74801417-5106-42a4-bdac-14dc463746e0/a2e0a06d-0dec-4acd-bf60-da088f64fbbb.png"/>
+  <figcaption>MARVEL vs. CAPCOM Fighting Collection: Arcade Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="3d560787-6e1a-4bf6-9f2d-feefe132f30b.html">
+  <img class="lozad" data-src="3d560787-6e1a-4bf6-9f2d-feefe132f30b/06488d9d-12dc-4eae-ab07-aedc84743ae9.jpeg"/>
+  <figcaption>Mega Man Battle Network Legacy Collection Vol. 1</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="69b86599-21b4-4ddd-b933-9f484e18f179.html">
+  <img class="lozad" data-src="69b86599-21b4-4ddd-b933-9f484e18f179/0535e33f-f02a-44b9-968b-537815efb6ad.jpeg"/>
+  <figcaption>Mega Man Battle Network Legacy Collection Vol. 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="77aba462-26fa-40ae-84d8-9ef5d21e6c23.html">
+  <img class="lozad" data-src="77aba462-26fa-40ae-84d8-9ef5d21e6c23/f7f744d2-6636-444a-8d9b-7cd0bb715971.jpg"/>
+  <figcaption>Mega Man Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="40e64bfc-f397-4af6-8bad-2f738f6f13d0.html">
+  <img class="lozad" data-src="40e64bfc-f397-4af6-8bad-2f738f6f13d0/7b598a0f-fc4c-4017-9ac6-117f2633766f.jpg"/>
+  <figcaption>Mega Man Legacy Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="fc1f37aa-536b-4ddf-9bfe-629a3abe2b87.html">
+  <img class="lozad" data-src="fc1f37aa-536b-4ddf-9bfe-629a3abe2b87/02299041-e100-4817-a48f-5a345ec2b086.jpg"/>
+  <figcaption>Mega Man Zero/ZX: Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="e50b4b72-6a08-44fa-9063-83174d33ee07.html">
+  <img class="lozad" data-src="e50b4b72-6a08-44fa-9063-83174d33ee07/0d9adafd-c368-430c-b4c9-9e6a26b350fe.jpg"/>
+  <figcaption>Mighty Switch Force! Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6f71f1d9-b6bb-4f14-a7f0-d2011de8b530.html">
+  <img class="lozad" data-src="6f71f1d9-b6bb-4f14-a7f0-d2011de8b530/087bb3e1-6f23-431c-a0f1-137859e8b284.jpg"/>
+  <figcaption>Samurai Shodown NeoGeo Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="79bbbb2c-8dba-4427-9e9d-38f9fbcc7556.html">
+  <img class="lozad" data-src="79bbbb2c-8dba-4427-9e9d-38f9fbcc7556/f9349f95-803e-48f0-b2da-eaf0e802e82e.jpg"/>
+  <figcaption>Street Fighter 30th Anniversary Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b6f31936-dba6-4f76-9dd7-dc273f8891df.html">
+  <img class="lozad" data-src="b6f31936-dba6-4f76-9dd7-dc273f8891df/1c85d2f6-9759-44cd-ba38-6f681b30caaf.jpg"/>
+  <figcaption>Swords &amp; Souls Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="a83bb1d4-6b41-49b8-87ce-46410f061116.html">
+  <img class="lozad" data-src="a83bb1d4-6b41-49b8-87ce-46410f061116/9dde189d-547f-45f7-a835-9b055fb48e75.jpg"/>
+  <figcaption>Teenage Mutant Ninja Turtles - The Cowabunga Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="92870e13-9356-4986-858a-017fc5e2a1cb.html">
+  <img class="lozad" data-src="92870e13-9356-4986-858a-017fc5e2a1cb/ec1e4070-7104-4740-9be3-4a820acfec5c.jpg"/>
+  <figcaption>Tetris Forever</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ac9ca88a-115a-48e7-9436-7c473297b71f.html">
+  <img class="lozad" data-src="ac9ca88a-115a-48e7-9436-7c473297b71f/28b85cca-cf2e-47d6-a89a-98138eb3bcb2.jpg"/>
+  <figcaption>The Bard&#39;s Tale Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="f00d7881-9aaa-48e9-80a0-cdbc4748e64f.html">
+  <img class="lozad" data-src="f00d7881-9aaa-48e9-80a0-cdbc4748e64f/ae3114b0-157b-4074-8996-c80ed49e132d.jpg"/>
+  <figcaption>The Disney Afternoon Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="a5413055-96ad-452f-9e80-fcc0d1ae3760.html">
+  <img class="lozad" data-src="a5413055-96ad-452f-9e80-fcc0d1ae3760/f7c16d19-48a3-4ab8-80f1-04ca6fa70334.jpg"/>
+  <figcaption>UFO 50</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="aedd32b9-1aad-40b2-95e7-e2652a5a760a.html">
+  <img class="lozad" data-src="aedd32b9-1aad-40b2-95e7-e2652a5a760a/7e8525ed-d961-4c60-80d0-904302f58f1c.jpg"/>
+  <figcaption>VISCO Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="31ae8f46-624b-4cb4-86d7-cda100012f6d.html">
+  <img class="lozad" data-src="31ae8f46-624b-4cb4-86d7-cda100012f6d/f6c98e99-ad6e-4e0b-a74c-00accfbc4058.jpg"/>
+  <figcaption>Yu-Gi-Oh! Early Days Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="cf799ed1-32cd-40f3-8c9d-61a2a4ea84b5.html">
+  <img class="lozad" data-src="cf799ed1-32cd-40f3-8c9d-61a2a4ea84b5/fab78528-cdf2-40c2-b238-52d3553ec4c1.jpg"/>
+  <figcaption>Zombies Ate My Neighbors and Ghoul Patrol</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Dungeon Crawler"><h2 id="h2jscript" onclick="ShowHide('Dungeon Crawler')"><strong id="eye-Dungeon Crawler" style="color: #007962;">&#x25BC;</strong><strong>Dungeon Crawler<span>( 1 )</span></strong></h2></div>
+<div id="Dungeon Crawler" class="cards">
+<figure class="card">
+  <a href="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f.html">
+  <img class="lozad" data-src="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f/d1099741-ac40-4764-95f9-eeedbc0a40eb.jpg"/>
+  <figcaption>FATE - Reawakened</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Episodic"><h2 id="h2jscript" onclick="ShowHide('Episodic')"><strong id="eye-Episodic" style="color: #007962;">&#x25BC;</strong><strong>Episodic<span>( 1 )</span></strong></h2></div>
+<div id="Episodic" class="cards">
+<figure class="card">
+  <a href="ac9ca88a-115a-48e7-9436-7c473297b71f.html">
+  <img class="lozad" data-src="ac9ca88a-115a-48e7-9436-7c473297b71f/28b85cca-cf2e-47d6-a89a-98138eb3bcb2.jpg"/>
+  <figcaption>The Bard&#39;s Tale Trilogy</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Fighting"><h2 id="h2jscript" onclick="ShowHide('Fighting')"><strong id="eye-Fighting" style="color: #007962;">&#x25BC;</strong><strong>Fighting<span>( 10 )</span></strong></h2></div>
+<div id="Fighting" class="cards">
+<figure class="card">
+  <a href="d9d4b36a-58ab-4378-bcf3-d1f7d8c99f70.html">
+  <img class="lozad" data-src="d9d4b36a-58ab-4378-bcf3-d1f7d8c99f70/c71863a6-408f-4746-a535-6731f4f54da2.jpg"/>
+  <figcaption>Capcom Fighting Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="7c426c3e-2806-4830-89bb-edde6f8992d6.html">
+  <img class="lozad" data-src="7c426c3e-2806-4830-89bb-edde6f8992d6/7638fda8-019f-4b8d-8f14-e7f7c75f0a62.jpg"/>
+  <figcaption>Capcom Fighting Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="9c712c61-c430-4960-9bb3-6b8c8fef1b75.html">
+  <img class="lozad" data-src="9c712c61-c430-4960-9bb3-6b8c8fef1b75/118952c6-4b4b-42d0-9a14-7bf67f782ddf.jpg"/>
+  <figcaption>Double Dragon Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="477f07a4-5283-46af-adcd-f0fac53b3858.html">
+  <img class="lozad" data-src="477f07a4-5283-46af-adcd-f0fac53b3858/5008dc01-c920-4762-8ed7-de476fa2e6ba.jpg"/>
+  <figcaption>Kung Fury: Street Rage - Ultimate Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="74801417-5106-42a4-bdac-14dc463746e0.html">
+  <img class="lozad" data-src="74801417-5106-42a4-bdac-14dc463746e0/a2e0a06d-0dec-4acd-bf60-da088f64fbbb.png"/>
+  <figcaption>MARVEL vs. CAPCOM Fighting Collection: Arcade Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="47ef919c-75a0-494c-9ddb-a5f93f6c8a81.html">
+  <img class="lozad" data-src="47ef919c-75a0-494c-9ddb-a5f93f6c8a81/d5f74369-0db5-4bbf-a3b2-8e1051792ba2.jpg"/>
+  <figcaption>Mortal Kombat Arcade Kollection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6fcd6ce3-af33-478d-b1f4-dafbcd1b0a0e.html">
+  <img class="lozad" data-src="6fcd6ce3-af33-478d-b1f4-dafbcd1b0a0e/271b07d0-e15e-4786-ae3c-7b02e66cfdbb.jpg"/>
+  <figcaption>Neogeo Pocket Color Selection Vol.1</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6f71f1d9-b6bb-4f14-a7f0-d2011de8b530.html">
+  <img class="lozad" data-src="6f71f1d9-b6bb-4f14-a7f0-d2011de8b530/087bb3e1-6f23-431c-a0f1-137859e8b284.jpg"/>
+  <figcaption>Samurai Shodown NeoGeo Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="79bbbb2c-8dba-4427-9e9d-38f9fbcc7556.html">
+  <img class="lozad" data-src="79bbbb2c-8dba-4427-9e9d-38f9fbcc7556/f9349f95-803e-48f0-b2da-eaf0e802e82e.jpg"/>
+  <figcaption>Street Fighter 30th Anniversary Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="a83bb1d4-6b41-49b8-87ce-46410f061116.html">
+  <img class="lozad" data-src="a83bb1d4-6b41-49b8-87ce-46410f061116/9dde189d-547f-45f7-a835-9b055fb48e75.jpg"/>
+  <figcaption>Teenage Mutant Ninja Turtles - The Cowabunga Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-First-Person"><h2 id="h2jscript" onclick="ShowHide('First-Person')"><strong id="eye-First-Person" style="color: #007962;">&#x25BC;</strong><strong>First-Person<span>( 1 )</span></strong></h2></div>
+<div id="First-Person" class="cards">
+<figure class="card">
+  <a href="fc9ee3ae-eb42-45b4-b3e9-65b7d844d69b.html">
+  <img class="lozad" data-src="fc9ee3ae-eb42-45b4-b3e9-65b7d844d69b/ca235cad-14c8-4f38-9f5b-601b18166ae0.jpg"/>
+  <figcaption>DOOM + DOOM II</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Hack and slash/Beat &#39;em up"><h2 id="h2jscript" onclick="ShowHide('Hack and slash/Beat &#39;em up')"><strong id="eye-Hack and slash/Beat &#39;em up" style="color: #007962;">&#x25BC;</strong><strong>Hack and slash/Beat &#39;em up<span>( 7 )</span></strong></h2></div>
+<div id="Hack and slash/Beat &#39;em up" class="cards">
+<figure class="card">
+  <a href="bc4eca65-c9cd-45a5-9e8c-d4cfd07a3114.html">
+  <img class="lozad" data-src="bc4eca65-c9cd-45a5-9e8c-d4cfd07a3114/42412e66-3efb-4175-8339-65a571e845a5.jpg"/>
+  <figcaption>Atari 50: The Anniversary Celebration</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="9c712c61-c430-4960-9bb3-6b8c8fef1b75.html">
+  <img class="lozad" data-src="9c712c61-c430-4960-9bb3-6b8c8fef1b75/118952c6-4b4b-42d0-9a14-7bf67f782ddf.jpg"/>
+  <figcaption>Double Dragon Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d7ad31c7-afa3-41d3-a643-6a1f86248b39.html">
+  <img class="lozad" data-src="d7ad31c7-afa3-41d3-a643-6a1f86248b39/038d10fb-ce97-45c3-8baf-e6cbf7487db8.jpg"/>
+  <figcaption>Sega Smash Pack</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2e04baf9-92e5-4a28-aaa6-e1644693932b.html">
+  <img class="lozad" data-src="2e04baf9-92e5-4a28-aaa6-e1644693932b/d6332a33-1904-46c2-b544-0540bd50418a.jpg"/>
+  <figcaption>Sega Smash Pack 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="95ca602b-08e7-443a-85af-053e2ae8aa72.html">
+  <img class="lozad" data-src="95ca602b-08e7-443a-85af-053e2ae8aa72/0027ff25-f694-402f-8a4a-cf1511195af1.jpg"/>
+  <figcaption>Super Technos World: River City &amp; Arcade Classics</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Horror"><h2 id="h2jscript" onclick="ShowHide('Horror')"><strong id="eye-Horror" style="color: #007962;">&#x25BC;</strong><strong>Horror<span>( 1 )</span></strong></h2></div>
+<div id="Horror" class="cards">
+<figure class="card">
+  <a href="376679d6-0f87-418d-9e0b-636493f0f90a.html">
+  <img class="lozad" data-src="376679d6-0f87-418d-9e0b-636493f0f90a/f5ac3527-4cf3-45e0-bcf8-d0e7ba4869f7.jpg"/>
+  <figcaption>Faith: The Unholy Trinity</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Indie"><h2 id="h2jscript" onclick="ShowHide('Indie')"><strong id="eye-Indie" style="color: #007962;">&#x25BC;</strong><strong>Indie<span>( 3 )</span></strong></h2></div>
+<div id="Indie" class="cards">
+<figure class="card">
+  <a href="4f390a37-82c4-497f-8608-43494eb2e5a4.html">
+  <img class="lozad" data-src="4f390a37-82c4-497f-8608-43494eb2e5a4/bc3994b6-1bd7-4c65-9228-198af6a25693.jpg"/>
+  <figcaption>Sorcery! Parts 1 &amp; 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0d454e8-45ca-44ab-a5fd-6b759ef701f3.html">
+  <img class="lozad" data-src="b0d454e8-45ca-44ab-a5fd-6b759ef701f3/3bd22c51-d716-4c0f-8e42-008de038e236.jpg"/>
+  <figcaption>The Alto Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="615be88c-8320-4d1e-8d47-1366349ceb53.html">
+  <img class="lozad" data-src="615be88c-8320-4d1e-8d47-1366349ceb53/cbbc2a06-c4ed-4214-90de-c7eb11bcf0f4.jpg"/>
+  <figcaption>The Gateway Trilogy</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Metroidvania"><h2 id="h2jscript" onclick="ShowHide('Metroidvania')"><strong id="eye-Metroidvania" style="color: #007962;">&#x25BC;</strong><strong>Metroidvania<span>( 2 )</span></strong></h2></div>
+<div id="Metroidvania" class="cards">
+<figure class="card">
+  <a href="a818f3a3-1111-491f-a70b-a2636d8927d1.html">
+  <img class="lozad" data-src="a818f3a3-1111-491f-a70b-a2636d8927d1/951b2873-74a5-49b0-a7cf-75ee053d5386.jpg"/>
+  <figcaption>Castlevania Advance Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="4e692ec7-30fa-451e-b35f-e8b0fd9d2d30.html">
+  <img class="lozad" data-src="4e692ec7-30fa-451e-b35f-e8b0fd9d2d30/61af60f6-2c81-4457-b1f6-3459d77396a1.jpg"/>
+  <figcaption>Castlevania Dominus Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Pinball"><h2 id="h2jscript" onclick="ShowHide('Pinball')"><strong id="eye-Pinball" style="color: #007962;">&#x25BC;</strong><strong>Pinball<span>( 3 )</span></strong></h2></div>
+<div id="Pinball" class="cards">
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Platform"><h2 id="h2jscript" onclick="ShowHide('Platform')"><strong id="eye-Platform" style="color: #007962;">&#x25BC;</strong><strong>Platform<span>( 14 )</span></strong></h2></div>
+<div id="Platform" class="cards">
+<figure class="card">
+  <a href="bc4eca65-c9cd-45a5-9e8c-d4cfd07a3114.html">
+  <img class="lozad" data-src="bc4eca65-c9cd-45a5-9e8c-d4cfd07a3114/42412e66-3efb-4175-8339-65a571e845a5.jpg"/>
+  <figcaption>Atari 50: The Anniversary Celebration</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ab317ba9-67cf-4984-8b46-91749f0c2e57.html">
+  <img class="lozad" data-src="ab317ba9-67cf-4984-8b46-91749f0c2e57/a4efd515-fadf-48e9-a66a-19f735d48c9e.jpg"/>
+  <figcaption>Blizzard Arcade Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="f06b73f2-daed-401f-91d2-01ff6755d243.html">
+  <img class="lozad" data-src="f06b73f2-daed-401f-91d2-01ff6755d243/639d29db-700f-4f2f-ab48-783f189333b5.jpg"/>
+  <figcaption>Disney Classic Games Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="e3a96322-db21-4825-96b4-462060647016.html">
+  <img class="lozad" data-src="e3a96322-db21-4825-96b4-462060647016/d15e2d40-a1de-4daa-8f47-a5952a57a8c2.jpg"/>
+  <figcaption>Kirby Super Star</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="da05f052-71d1-45ea-bd13-80019dc0cb8d.html">
+  <img class="lozad" data-src="da05f052-71d1-45ea-bd13-80019dc0cb8d/0956cb2b-61fd-4dd3-836f-c7ad38f02d08.jpg"/>
+  <figcaption>Mega Man: The Wily Wars</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="c92dc145-6478-43ff-ba23-de9817c92763.html">
+  <img class="lozad" data-src="c92dc145-6478-43ff-ba23-de9817c92763/e522408a-0cc0-44a5-9e43-03d517450e09.jpg"/>
+  <figcaption>Metal Slug Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b97ef980-145f-49a8-9856-745ab7991386.html">
+  <img class="lozad" data-src="b97ef980-145f-49a8-9856-745ab7991386/45cc8f46-4582-48a1-b4f6-193e83b46892.jpg"/>
+  <figcaption>Rocket Knight Adventures: Re-Sparked</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d7ad31c7-afa3-41d3-a643-6a1f86248b39.html">
+  <img class="lozad" data-src="d7ad31c7-afa3-41d3-a643-6a1f86248b39/038d10fb-ce97-45c3-8baf-e6cbf7487db8.jpg"/>
+  <figcaption>Sega Smash Pack</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2e04baf9-92e5-4a28-aaa6-e1644693932b.html">
+  <img class="lozad" data-src="2e04baf9-92e5-4a28-aaa6-e1644693932b/d6332a33-1904-46c2-b544-0540bd50418a.jpg"/>
+  <figcaption>Sega Smash Pack 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="739f80cf-650d-4f16-9738-f5d6499e997a.html">
+  <img class="lozad" data-src="739f80cf-650d-4f16-9738-f5d6499e997a/923735bb-03a0-4cda-bd2f-37d4179aa13c.jpg"/>
+  <figcaption>Sonic Mania Plus</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="0876a999-8ec3-4049-a8ad-c1c29a05831d.html">
+  <img class="lozad" data-src="0876a999-8ec3-4049-a8ad-c1c29a05831d/ec7dd838-59c5-4e84-be8d-189c94bd7186.jpg"/>
+  <figcaption>Super Mario All-Stars + Super Mario World</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d5df3788-60f0-42fd-944e-635da9eccc2e.html">
+  <img class="lozad" data-src="d5df3788-60f0-42fd-944e-635da9eccc2e/3ce0c23e-0d89-41a1-b247-d058ce8ebd0f.jpg"/>
+  <figcaption>The Elephant Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Platformer"><h2 id="h2jscript" onclick="ShowHide('Platformer')"><strong id="eye-Platformer" style="color: #007962;">&#x25BC;</strong><strong>Platformer<span>( 6 )</span></strong></h2></div>
+<div id="Platformer" class="cards">
+<figure class="card">
+  <a href="0bb352f9-ec26-4dfb-936d-6caad55964a1.html">
+  <img class="lozad" data-src="0bb352f9-ec26-4dfb-936d-6caad55964a1/04054091-9942-4f8e-834a-38db4156bb2a.jpg"/>
+  <figcaption>GEX Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="77aba462-26fa-40ae-84d8-9ef5d21e6c23.html">
+  <img class="lozad" data-src="77aba462-26fa-40ae-84d8-9ef5d21e6c23/f7f744d2-6636-444a-8d9b-7cd0bb715971.jpg"/>
+  <figcaption>Mega Man Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="40e64bfc-f397-4af6-8bad-2f738f6f13d0.html">
+  <img class="lozad" data-src="40e64bfc-f397-4af6-8bad-2f738f6f13d0/7b598a0f-fc4c-4017-9ac6-117f2633766f.jpg"/>
+  <figcaption>Mega Man Legacy Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="fc1f37aa-536b-4ddf-9bfe-629a3abe2b87.html">
+  <img class="lozad" data-src="fc1f37aa-536b-4ddf-9bfe-629a3abe2b87/02299041-e100-4817-a48f-5a345ec2b086.jpg"/>
+  <figcaption>Mega Man Zero/ZX: Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="f00d7881-9aaa-48e9-80a0-cdbc4748e64f.html">
+  <img class="lozad" data-src="f00d7881-9aaa-48e9-80a0-cdbc4748e64f/ae3114b0-157b-4074-8996-c80ed49e132d.jpg"/>
+  <figcaption>The Disney Afternoon Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="aedd32b9-1aad-40b2-95e7-e2652a5a760a.html">
+  <img class="lozad" data-src="aedd32b9-1aad-40b2-95e7-e2652a5a760a/7e8525ed-d961-4c60-80d0-904302f58f1c.jpg"/>
+  <figcaption>VISCO Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Point-and-click"><h2 id="h2jscript" onclick="ShowHide('Point-and-click')"><strong id="eye-Point-and-click" style="color: #007962;">&#x25BC;</strong><strong>Point-and-click<span>( 2 )</span></strong></h2></div>
+<div id="Point-and-click" class="cards">
+<figure class="card">
+  <a href="1fdaabfc-5ff1-45a5-96b3-30557a934057.html">
+  <img class="lozad" data-src="1fdaabfc-5ff1-45a5-96b3-30557a934057/cc3e8225-7203-4e29-99bb-3ce1be7d803e.jpg"/>
+  <figcaption>8-bit Adventure Anthology: Volume I</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="615be88c-8320-4d1e-8d47-1366349ceb53.html">
+  <img class="lozad" data-src="615be88c-8320-4d1e-8d47-1366349ceb53/cbbc2a06-c4ed-4214-90de-c7eb11bcf0f4.jpg"/>
+  <figcaption>The Gateway Trilogy</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Puzzle"><h2 id="h2jscript" onclick="ShowHide('Puzzle')"><strong id="eye-Puzzle" style="color: #007962;">&#x25BC;</strong><strong>Puzzle<span>( 15 )</span></strong></h2></div>
+<div id="Puzzle" class="cards">
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ab317ba9-67cf-4984-8b46-91749f0c2e57.html">
+  <img class="lozad" data-src="ab317ba9-67cf-4984-8b46-91749f0c2e57/a4efd515-fadf-48e9-a66a-19f735d48c9e.jpg"/>
+  <figcaption>Blizzard Arcade Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d9d4b36a-58ab-4378-bcf3-d1f7d8c99f70.html">
+  <img class="lozad" data-src="d9d4b36a-58ab-4378-bcf3-d1f7d8c99f70/c71863a6-408f-4746-a535-6731f4f54da2.jpg"/>
+  <figcaption>Capcom Fighting Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2f712324-97fa-448f-aec2-47a76e40d9db.html">
+  <img class="lozad" data-src="2f712324-97fa-448f-aec2-47a76e40d9db/e94eab8e-dc89-4536-980f-5edab5dd1c9a.jpg"/>
+  <figcaption>Cube Escape Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="773bb187-d133-4ec0-a0a8-fafd22e6d362.html">
+  <img class="lozad" data-src="773bb187-d133-4ec0-a0a8-fafd22e6d362/eb5382fb-a527-41ba-b3af-918407a5cb5e.jpg"/>
+  <figcaption>Dragon&#39;s Lair Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="3a9e069a-13a9-4584-b185-fc8c3528254d.html">
+  <img class="lozad" data-src="3a9e069a-13a9-4584-b185-fc8c3528254d/361db395-ccd9-4c8e-b242-f95cc6269722.jpg"/>
+  <figcaption>Neogeo Pocket Color Selection Vol.2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d7ad31c7-afa3-41d3-a643-6a1f86248b39.html">
+  <img class="lozad" data-src="d7ad31c7-afa3-41d3-a643-6a1f86248b39/038d10fb-ce97-45c3-8baf-e6cbf7487db8.jpg"/>
+  <figcaption>Sega Smash Pack</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="95ca602b-08e7-443a-85af-053e2ae8aa72.html">
+  <img class="lozad" data-src="95ca602b-08e7-443a-85af-053e2ae8aa72/0027ff25-f694-402f-8a4a-cf1511195af1.jpg"/>
+  <figcaption>Super Technos World: River City &amp; Arcade Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="92870e13-9356-4986-858a-017fc5e2a1cb.html">
+  <img class="lozad" data-src="92870e13-9356-4986-858a-017fc5e2a1cb/ec1e4070-7104-4740-9be3-4a820acfec5c.jpg"/>
+  <figcaption>Tetris Forever</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d5df3788-60f0-42fd-944e-635da9eccc2e.html">
+  <img class="lozad" data-src="d5df3788-60f0-42fd-944e-635da9eccc2e/3ce0c23e-0d89-41a1-b247-d058ce8ebd0f.jpg"/>
+  <figcaption>The Elephant Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="615be88c-8320-4d1e-8d47-1366349ceb53.html">
+  <img class="lozad" data-src="615be88c-8320-4d1e-8d47-1366349ceb53/cbbc2a06-c4ed-4214-90de-c7eb11bcf0f4.jpg"/>
+  <figcaption>The Gateway Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="442a24a8-93e8-49e9-9855-eb9e97524957.html">
+  <img class="lozad" data-src="442a24a8-93e8-49e9-9855-eb9e97524957/03efec6f-0061-4718-af18-a7b3145bb613.jpg"/>
+  <figcaption>Tomb Raider I•II•III Remastered</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="cfeffaa5-4ff4-4468-96cb-2282b12258fa.html">
+  <img class="lozad" data-src="cfeffaa5-4ff4-4468-96cb-2282b12258fa/caf84349-c510-463d-badb-92005d08986d.jpg"/>
+  <figcaption>Tomb Raider IV•V•VI Remastered</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Quiz/Trivia"><h2 id="h2jscript" onclick="ShowHide('Quiz/Trivia')"><strong id="eye-Quiz/Trivia" style="color: #007962;">&#x25BC;</strong><strong>Quiz/Trivia<span>( 1 )</span></strong></h2></div>
+<div id="Quiz/Trivia" class="cards">
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Racing"><h2 id="h2jscript" onclick="ShowHide('Racing')"><strong id="eye-Racing" style="color: #007962;">&#x25BC;</strong><strong>Racing<span>( 8 )</span></strong></h2></div>
+<div id="Racing" class="cards">
+<figure class="card">
+  <a href="b6f09667-996c-4d53-acfd-bef208cf82b4.html">
+  <img class="lozad" data-src="b6f09667-996c-4d53-acfd-bef208cf82b4/1c27df41-2f61-4518-ab83-460bfd09f63d.jpg"/>
+  <figcaption>Arcade&#39;s Greatest Hits: The Atari Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="23b481d7-ec1a-4e16-8e45-949a46440f16.html">
+  <img class="lozad" data-src="23b481d7-ec1a-4e16-8e45-949a46440f16/c9c5bf48-7ad4-4990-bebc-460fcc250e15.jpg"/>
+  <figcaption>Atari Vault</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ab317ba9-67cf-4984-8b46-91749f0c2e57.html">
+  <img class="lozad" data-src="ab317ba9-67cf-4984-8b46-91749f0c2e57/a4efd515-fadf-48e9-a66a-19f735d48c9e.jpg"/>
+  <figcaption>Blizzard Arcade Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d7ad31c7-afa3-41d3-a643-6a1f86248b39.html">
+  <img class="lozad" data-src="d7ad31c7-afa3-41d3-a643-6a1f86248b39/038d10fb-ce97-45c3-8baf-e6cbf7487db8.jpg"/>
+  <figcaption>Sega Smash Pack</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="aedd32b9-1aad-40b2-95e7-e2652a5a760a.html">
+  <img class="lozad" data-src="aedd32b9-1aad-40b2-95e7-e2652a5a760a/7e8525ed-d961-4c60-80d0-904302f58f1c.jpg"/>
+  <figcaption>VISCO Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Remaster"><h2 id="h2jscript" onclick="ShowHide('Remaster')"><strong id="eye-Remaster" style="color: #007962;">&#x25BC;</strong><strong>Remaster<span>( 3 )</span></strong></h2></div>
+<div id="Remaster" class="cards">
+<figure class="card">
+  <a href="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f.html">
+  <img class="lozad" data-src="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f/d1099741-ac40-4764-95f9-eeedbc0a40eb.jpg"/>
+  <figcaption>FATE - Reawakened</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="0bb352f9-ec26-4dfb-936d-6caad55964a1.html">
+  <img class="lozad" data-src="0bb352f9-ec26-4dfb-936d-6caad55964a1/04054091-9942-4f8e-834a-38db4156bb2a.jpg"/>
+  <figcaption>GEX Trilogy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="5d0fa1fd-adee-44e6-a727-8a21cc3e988b.html">
+  <img class="lozad" data-src="5d0fa1fd-adee-44e6-a727-8a21cc3e988b/96a87767-bcc4-453f-95a5-2bff969b3008.jpg"/>
+  <figcaption>Heretic + Hexen</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Roguelike"><h2 id="h2jscript" onclick="ShowHide('Roguelike')"><strong id="eye-Roguelike" style="color: #007962;">&#x25BC;</strong><strong>Roguelike<span>( 1 )</span></strong></h2></div>
+<div id="Roguelike" class="cards">
+<figure class="card">
+  <a href="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f.html">
+  <img class="lozad" data-src="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f/d1099741-ac40-4764-95f9-eeedbc0a40eb.jpg"/>
+  <figcaption>FATE - Reawakened</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Role-playing (RPG)"><h2 id="h2jscript" onclick="ShowHide('Role-playing (RPG)')"><strong id="eye-Role-playing (RPG)" style="color: #007962;">&#x25BC;</strong><strong>Role-playing (RPG)<span>( 8 )</span></strong></h2></div>
+<div id="Role-playing (RPG)" class="cards">
+<figure class="card">
+  <a href="23b481d7-ec1a-4e16-8e45-949a46440f16.html">
+  <img class="lozad" data-src="23b481d7-ec1a-4e16-8e45-949a46440f16/c9c5bf48-7ad4-4990-bebc-460fcc250e15.jpg"/>
+  <figcaption>Atari Vault</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="3a9e069a-13a9-4584-b185-fc8c3528254d.html">
+  <img class="lozad" data-src="3a9e069a-13a9-4584-b185-fc8c3528254d/361db395-ccd9-4c8e-b242-f95cc6269722.jpg"/>
+  <figcaption>Neogeo Pocket Color Selection Vol.2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d7ad31c7-afa3-41d3-a643-6a1f86248b39.html">
+  <img class="lozad" data-src="d7ad31c7-afa3-41d3-a643-6a1f86248b39/038d10fb-ce97-45c3-8baf-e6cbf7487db8.jpg"/>
+  <figcaption>Sega Smash Pack</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="4f390a37-82c4-497f-8608-43494eb2e5a4.html">
+  <img class="lozad" data-src="4f390a37-82c4-497f-8608-43494eb2e5a4/bc3994b6-1bd7-4c65-9228-198af6a25693.jpg"/>
+  <figcaption>Sorcery! Parts 1 &amp; 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="95ca602b-08e7-443a-85af-053e2ae8aa72.html">
+  <img class="lozad" data-src="95ca602b-08e7-443a-85af-053e2ae8aa72/0027ff25-f694-402f-8a4a-cf1511195af1.jpg"/>
+  <figcaption>Super Technos World: River City &amp; Arcade Classics</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-RPG"><h2 id="h2jscript" onclick="ShowHide('RPG')"><strong id="eye-RPG" style="color: #007962;">&#x25BC;</strong><strong>RPG<span>( 8 )</span></strong></h2></div>
+<div id="RPG" class="cards">
+<figure class="card">
+  <a href="aea055b7-dd1c-4434-bd17-bc374aefd78e.html">
+  <img class="lozad" data-src="aea055b7-dd1c-4434-bd17-bc374aefd78e/fcf6e6de-68ef-4bc5-9017-3cdda1830c2e.jpg"/>
+  <figcaption>Evoland Legendary Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f.html">
+  <img class="lozad" data-src="0db29f9b-9ea3-4eb1-a81f-8e03ff89c07f/d1099741-ac40-4764-95f9-eeedbc0a40eb.jpg"/>
+  <figcaption>FATE - Reawakened</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="5d0fa1fd-adee-44e6-a727-8a21cc3e988b.html">
+  <img class="lozad" data-src="5d0fa1fd-adee-44e6-a727-8a21cc3e988b/96a87767-bcc4-453f-95a5-2bff969b3008.jpg"/>
+  <figcaption>Heretic + Hexen</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="3d560787-6e1a-4bf6-9f2d-feefe132f30b.html">
+  <img class="lozad" data-src="3d560787-6e1a-4bf6-9f2d-feefe132f30b/06488d9d-12dc-4eae-ab07-aedc84743ae9.jpeg"/>
+  <figcaption>Mega Man Battle Network Legacy Collection Vol. 1</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="69b86599-21b4-4ddd-b933-9f484e18f179.html">
+  <img class="lozad" data-src="69b86599-21b4-4ddd-b933-9f484e18f179/0535e33f-f02a-44b9-968b-537815efb6ad.jpeg"/>
+  <figcaption>Mega Man Battle Network Legacy Collection Vol. 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b6f31936-dba6-4f76-9dd7-dc273f8891df.html">
+  <img class="lozad" data-src="b6f31936-dba6-4f76-9dd7-dc273f8891df/1c85d2f6-9759-44cd-ba38-6f681b30caaf.jpg"/>
+  <figcaption>Swords &amp; Souls Legacy Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea.html">
+  <img class="lozad" data-src="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea/5b0eebcd-f3a4-472c-b8e9-fa49dc6d6e1f.jpg"/>
+  <figcaption>Swords and Sandals Classic Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ac9ca88a-115a-48e7-9436-7c473297b71f.html">
+  <img class="lozad" data-src="ac9ca88a-115a-48e7-9436-7c473297b71f/28b85cca-cf2e-47d6-a89a-98138eb3bcb2.jpg"/>
+  <figcaption>The Bard&#39;s Tale Trilogy</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-SHMUP"><h2 id="h2jscript" onclick="ShowHide('SHMUP')"><strong id="eye-SHMUP" style="color: #007962;">&#x25BC;</strong><strong>SHMUP<span>( 1 )</span></strong></h2></div>
+<div id="SHMUP" class="cards">
+<figure class="card">
+  <a href="15660b2e-4938-4d76-a07a-3c7290aadc22.html">
+  <img class="lozad" data-src="15660b2e-4938-4d76-a07a-3c7290aadc22/eb9b758a-036a-4e43-9de1-2cb95849120b.jpg"/>
+  <figcaption>Gradius Origins</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Shooter"><h2 id="h2jscript" onclick="ShowHide('Shooter')"><strong id="eye-Shooter" style="color: #007962;">&#x25BC;</strong><strong>Shooter<span>( 21 )</span></strong></h2></div>
+<div id="Shooter" class="cards">
+<figure class="card">
+  <a href="92c698a0-8d7b-4cf0-8a7f-9dd6e5616004.html">
+  <img class="lozad" data-src="92c698a0-8d7b-4cf0-8a7f-9dd6e5616004/65bd3717-d4aa-41a6-93cb-4846179f0e20.jpg"/>
+  <figcaption>Anniversary Collection Arcade Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="bc4eca65-c9cd-45a5-9e8c-d4cfd07a3114.html">
+  <img class="lozad" data-src="bc4eca65-c9cd-45a5-9e8c-d4cfd07a3114/42412e66-3efb-4175-8339-65a571e845a5.jpg"/>
+  <figcaption>Atari 50: The Anniversary Celebration</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ab317ba9-67cf-4984-8b46-91749f0c2e57.html">
+  <img class="lozad" data-src="ab317ba9-67cf-4984-8b46-91749f0c2e57/a4efd515-fadf-48e9-a66a-19f735d48c9e.jpg"/>
+  <figcaption>Blizzard Arcade Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="84065abf-9db1-48e9-89b8-855fbab4e0c6.html">
+  <img class="lozad" data-src="84065abf-9db1-48e9-89b8-855fbab4e0c6/835aad53-1935-4f7f-9541-5f4fb88bda66.jpg"/>
+  <figcaption>Contra Anniversary Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="fc9ee3ae-eb42-45b4-b3e9-65b7d844d69b.html">
+  <img class="lozad" data-src="fc9ee3ae-eb42-45b4-b3e9-65b7d844d69b/ca235cad-14c8-4f38-9f5b-601b18166ae0.jpg"/>
+  <figcaption>DOOM + DOOM II</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="64cf0095-962e-4b42-9817-8d7cb0271e61.html">
+  <img class="lozad" data-src="64cf0095-962e-4b42-9817-8d7cb0271e61/903eff19-460a-4515-aa01-ba3372e9969f.jpg"/>
+  <figcaption>ExZeus - The Complete Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="15660b2e-4938-4d76-a07a-3c7290aadc22.html">
+  <img class="lozad" data-src="15660b2e-4938-4d76-a07a-3c7290aadc22/eb9b758a-036a-4e43-9de1-2cb95849120b.jpg"/>
+  <figcaption>Gradius Origins</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="da05f052-71d1-45ea-bd13-80019dc0cb8d.html">
+  <img class="lozad" data-src="da05f052-71d1-45ea-bd13-80019dc0cb8d/0956cb2b-61fd-4dd3-836f-c7ad38f02d08.jpg"/>
+  <figcaption>Mega Man: The Wily Wars</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="c92dc145-6478-43ff-ba23-de9817c92763.html">
+  <img class="lozad" data-src="c92dc145-6478-43ff-ba23-de9817c92763/e522408a-0cc0-44a5-9e43-03d517450e09.jpg"/>
+  <figcaption>Metal Slug Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="90d9ad4c-5e32-4f0d-8d6e-759b36137547.html">
+  <img class="lozad" data-src="90d9ad4c-5e32-4f0d-8d6e-759b36137547/0487c3c3-0da2-4016-b38f-4e1cd054d3e4.jpg"/>
+  <figcaption>Namco Museum 50th Anniversary</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b053f324-5216-45fc-8db3-9bdd4b795139.html">
+  <img class="lozad" data-src="b053f324-5216-45fc-8db3-9bdd4b795139/11edd1f4-e000-454e-be33-2880b080327e.jpg"/>
+  <figcaption>Raiden Legacy</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b97ef980-145f-49a8-9856-745ab7991386.html">
+  <img class="lozad" data-src="b97ef980-145f-49a8-9856-745ab7991386/45cc8f46-4582-48a1-b4f6-193e83b46892.jpg"/>
+  <figcaption>Rocket Knight Adventures: Re-Sparked</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0f53ee6-5245-4369-905e-9df464f1ec04.html">
+  <img class="lozad" data-src="b0f53ee6-5245-4369-905e-9df464f1ec04/5f9e8453-d2f4-4b17-a1bf-084cc8ab6399.jpg"/>
+  <figcaption>Sega Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="310c9efd-59d0-4485-93f9-eaede5864eea.html">
+  <img class="lozad" data-src="310c9efd-59d0-4485-93f9-eaede5864eea/a6119f01-d0d9-4d75-a9af-37aa8b1fb903.jpg"/>
+  <figcaption>Sega Mega Drive and Genesis Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="d7ad31c7-afa3-41d3-a643-6a1f86248b39.html">
+  <img class="lozad" data-src="d7ad31c7-afa3-41d3-a643-6a1f86248b39/038d10fb-ce97-45c3-8baf-e6cbf7487db8.jpg"/>
+  <figcaption>Sega Smash Pack</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="2e04baf9-92e5-4a28-aaa6-e1644693932b.html">
+  <img class="lozad" data-src="2e04baf9-92e5-4a28-aaa6-e1644693932b/d6332a33-1904-46c2-b544-0540bd50418a.jpg"/>
+  <figcaption>Sega Smash Pack 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="f00d7881-9aaa-48e9-80a0-cdbc4748e64f.html">
+  <img class="lozad" data-src="f00d7881-9aaa-48e9-80a0-cdbc4748e64f/ae3114b0-157b-4074-8996-c80ed49e132d.jpg"/>
+  <figcaption>The Disney Afternoon Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="442a24a8-93e8-49e9-9855-eb9e97524957.html">
+  <img class="lozad" data-src="442a24a8-93e8-49e9-9855-eb9e97524957/03efec6f-0061-4718-af18-a7b3145bb613.jpg"/>
+  <figcaption>Tomb Raider I•II•III Remastered</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="cfeffaa5-4ff4-4468-96cb-2282b12258fa.html">
+  <img class="lozad" data-src="cfeffaa5-4ff4-4468-96cb-2282b12258fa/caf84349-c510-463d-badb-92005d08986d.jpg"/>
+  <figcaption>Tomb Raider IV•V•VI Remastered</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="aedd32b9-1aad-40b2-95e7-e2652a5a760a.html">
+  <img class="lozad" data-src="aedd32b9-1aad-40b2-95e7-e2652a5a760a/7e8525ed-d961-4c60-80d0-904302f58f1c.jpg"/>
+  <figcaption>VISCO Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Simulator"><h2 id="h2jscript" onclick="ShowHide('Simulator')"><strong id="eye-Simulator" style="color: #007962;">&#x25BC;</strong><strong>Simulator<span>( 2 )</span></strong></h2></div>
+<div id="Simulator" class="cards">
+<figure class="card">
+  <a href="b6f09667-996c-4d53-acfd-bef208cf82b4.html">
+  <img class="lozad" data-src="b6f09667-996c-4d53-acfd-bef208cf82b4/1c27df41-2f61-4518-ab83-460bfd09f63d.jpg"/>
+  <figcaption>Arcade&#39;s Greatest Hits: The Atari Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="9de39a98-5772-40a7-9afb-5683ab672865.html">
+  <img class="lozad" data-src="9de39a98-5772-40a7-9afb-5683ab672865/5d5baf1e-c8f6-414e-8bb0-14a6b9af44a6.jpg"/>
+  <figcaption>Bomber Crew: Deluxe Edition</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Sport"><h2 id="h2jscript" onclick="ShowHide('Sport')"><strong id="eye-Sport" style="color: #007962;">&#x25BC;</strong><strong>Sport<span>( 7 )</span></strong></h2></div>
+<div id="Sport" class="cards">
+<figure class="card">
+  <a href="b6f09667-996c-4d53-acfd-bef208cf82b4.html">
+  <img class="lozad" data-src="b6f09667-996c-4d53-acfd-bef208cf82b4/1c27df41-2f61-4518-ab83-460bfd09f63d.jpg"/>
+  <figcaption>Arcade&#39;s Greatest Hits: The Atari Collection 2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="23b481d7-ec1a-4e16-8e45-949a46440f16.html">
+  <img class="lozad" data-src="23b481d7-ec1a-4e16-8e45-949a46440f16/c9c5bf48-7ad4-4990-bebc-460fcc250e15.jpg"/>
+  <figcaption>Atari Vault</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6a092936-688d-499c-a2fc-4977547f82d8.html">
+  <img class="lozad" data-src="6a092936-688d-499c-a2fc-4977547f82d8/d6e1d4f0-5063-4b5f-a865-1a4bcd0f9494.jpg"/>
+  <figcaption>Atari: 80 Classic Games in One!</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="6fcd6ce3-af33-478d-b1f4-dafbcd1b0a0e.html">
+  <img class="lozad" data-src="6fcd6ce3-af33-478d-b1f4-dafbcd1b0a0e/271b07d0-e15e-4786-ae3c-7b02e66cfdbb.jpg"/>
+  <figcaption>Neogeo Pocket Color Selection Vol.1</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="3a9e069a-13a9-4584-b185-fc8c3528254d.html">
+  <img class="lozad" data-src="3a9e069a-13a9-4584-b185-fc8c3528254d/361db395-ccd9-4c8e-b242-f95cc6269722.jpg"/>
+  <figcaption>Neogeo Pocket Color Selection Vol.2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="95ca602b-08e7-443a-85af-053e2ae8aa72.html">
+  <img class="lozad" data-src="95ca602b-08e7-443a-85af-053e2ae8aa72/0027ff25-f694-402f-8a4a-cf1511195af1.jpg"/>
+  <figcaption>Super Technos World: River City &amp; Arcade Classics</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="b0d454e8-45ca-44ab-a5fd-6b759ef701f3.html">
+  <img class="lozad" data-src="b0d454e8-45ca-44ab-a5fd-6b759ef701f3/3bd22c51-d716-4c0f-8e42-008de038e236.jpg"/>
+  <figcaption>The Alto Collection</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Strategy"><h2 id="h2jscript" onclick="ShowHide('Strategy')"><strong id="eye-Strategy" style="color: #007962;">&#x25BC;</strong><strong>Strategy<span>( 6 )</span></strong></h2></div>
+<div id="Strategy" class="cards">
+<figure class="card">
+  <a href="23b481d7-ec1a-4e16-8e45-949a46440f16.html">
+  <img class="lozad" data-src="23b481d7-ec1a-4e16-8e45-949a46440f16/c9c5bf48-7ad4-4990-bebc-460fcc250e15.jpg"/>
+  <figcaption>Atari Vault</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="9de39a98-5772-40a7-9afb-5683ab672865.html">
+  <img class="lozad" data-src="9de39a98-5772-40a7-9afb-5683ab672865/5d5baf1e-c8f6-414e-8bb0-14a6b9af44a6.jpg"/>
+  <figcaption>Bomber Crew: Deluxe Edition</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="3a9e069a-13a9-4584-b185-fc8c3528254d.html">
+  <img class="lozad" data-src="3a9e069a-13a9-4584-b185-fc8c3528254d/361db395-ccd9-4c8e-b242-f95cc6269722.jpg"/>
+  <figcaption>Neogeo Pocket Color Selection Vol.2</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea.html">
+  <img class="lozad" data-src="ba6d4ded-6c89-4f7f-9aef-5305bf7658ea/5b0eebcd-f3a4-472c-b8e9-fa49dc6d6e1f.jpg"/>
+  <figcaption>Swords and Sandals Classic Collection</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="442a24a8-93e8-49e9-9855-eb9e97524957.html">
+  <img class="lozad" data-src="442a24a8-93e8-49e9-9855-eb9e97524957/03efec6f-0061-4718-af18-a7b3145bb613.jpg"/>
+  <figcaption>Tomb Raider I•II•III Remastered</figcaption>
+  </a>
+</figure>
+<figure class="card">
+  <a href="cfeffaa5-4ff4-4468-96cb-2282b12258fa.html">
+  <img class="lozad" data-src="cfeffaa5-4ff4-4468-96cb-2282b12258fa/caf84349-c510-463d-badb-92005d08986d.jpg"/>
+  <figcaption>Tomb Raider IV•V•VI Remastered</figcaption>
+  </a>
+</figure>
+
+</div><div id="quicklink-Visual Novel"><h2 id="h2jscript" onclick="ShowHide('Visual Novel')"><strong id="eye-Visual Novel" style="color: #007962;">&#x25BC;</strong><strong>Visual Novel<span>( 1 )</span></strong></h2></div>
+<div id="Visual Novel" class="cards">
+<figure class="card">
+  <a href="4f390a37-82c4-497f-8608-43494eb2e5a4.html">
+  <img class="lozad" data-src="4f390a37-82c4-497f-8608-43494eb2e5a4/bc3994b6-1bd7-4c65-9228-198af6a25693.jpg"/>
+  <figcaption>Sorcery! Parts 1 &amp; 2</figcaption>
+  </a>
+</figure>
+
+</div>
+    </div>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+  <script>
+    const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+    observer.observe();
+    
+	// Get the input field
+	var input = document.getElementById("search");
+
+	// Execute a function when the user releases a key on the keyboard
+	input.addEventListener("keyup", function(event) {
+	  // Number 13 is the "Enter" key on the keyboard
+	  if (event.keyCode === 13) {
+		// Cancel the default action, if needed
+		event.preventDefault();
+		// Trigger the button element with a click
+		document.getElementById("searchbutton").click();
+	  }
+	});
+	
+    //Get the button:
+    mybutton = document.getElementById("BackTopButton");
+
+    // When the user scrolls down 20px from the top of the document, show the button
+    window.onscroll = function() {scrollFunction()};
+
+    function scrollFunction() {
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        mybutton.style.display = "block";
+      } else {
+        mybutton.style.display = "none";
+      }
+    }
+
+    // When the user clicks on the button, scroll to the top of the document
+    function topFunction() {
+      document.body.scrollTop = 0; // For Safari
+      document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+    }
+	
+	function ShowHide(body_id){
+	var elem
+
+		elem = document.getElementById(body_id);
+		elemclick = document.getElementById("eye-" + body_id);
+		
+		if(!elem) return true;
+		if(!elemclick) return true;
+
+		if (elem.style.display == "none") {
+		  elem.style.display = "";
+		  elemclick.innerHTML = "&#x25BC;";
+		  elemclick.style.color = "#007962";
+		}
+		else {
+		  elem.style.display = "none";
+		  elemclick.innerHTML = "&#x25BA;";
+		  elemclick.style.color = "#790000";
+		}
+		return true;
+	}
+   </script>
+</html>

@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<title>The Last Stand Legacy Collection</title>
+		<meta name="viewport" content="width=device-width, initial-scale=0.55">
+		<style>
+body {
+  background: #24282f;                                /* main background color in case of no image */
+  font-family: 'Arial';                               /* font arial which should be readable */
+  Height:100%;                                        /* set width to 100% also needed for background */
+  margin:0px;                                         /* hide any margins */
+  background-size: cover;                             /* size background image without distortion along width and height */
+  background-repeat: no-repeat;                       /* no background repeat */
+  Background-attachment:fixed;                        /* needed to make background image behave properly */
+  overflow-y:hidden;                                  /* no normal overflow, only our containers (details & description) will overflow or have scrollbar * /
+}
+ 
+html {
+  height:100%;                                        /* need to set this to 100% to make the background behave propertly */
+}
+
+.title h2 {
+  padding-left: 25px;                                 /* left padding */
+  color: #ccc;                                        /* text color */
+  margin: 0;                                          /* no margins */
+  background-color: black;                            /* black background */
+  vertical-align: middle;                             /* align vertical middle */
+}
+
+.title img {
+	vertical-align: middle;                           /* images in title aligned vertical middle */
+}
+
+.title {
+	width: 100%;                                      /* title container width 100% */
+	grid-column: 1 / span 3;                          /* column 1 but spans 3 */
+    grid-row: 1;                                      /* row 1 */
+
+}
+.cards {                                              /* empty not used here */
+}
+
+.card {
+	display: grid;                                    /* container which is the grid */
+	grid-template-columns: min-content;               /* size columns to minimum content */
+	grid-template-rows: min-content min-content;      /* size rows to minimum content */
+	height: 100vh;                                    /* 100% viewport height */
+}
+
+.detailstitle{
+  grid-column: 1;                                     /* 1st column */
+  grid-row: 2;                                        /* 2nd row */
+  width: 350px;                                       /* fixed width set to same size as details */
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+}
+
+.details {
+  padding-left: 10px;                                 /* some padding left */
+  padding-right: 10px;                                /* some padding right */
+  color: #ccc;
+  grid-column: 1;                                      /* 1st column */
+  grid-row: 3;                                         /* 3rd row of grid */
+  width: 350px;                                        /* fixed width of details */
+  overflow-y: auto;                                     /* add vertical scrollbar if needed */
+  overflow-x:hidden;                                   /* don't overflow on x axis (no horz scrollbar) */
+ }
+ 
+.detailstitle h3,
+.descriptiontitle h3 {
+	border-bottom: 1px solid #ccc;                     /* titles of description details should have line under it */
+	padding: 5px;                                      /* add some padding */
+	color: #ccc;                                       /* text color of the titles */
+}
+
+.detailstable th, td {
+  border: 0px;                                         /* no borders on td, th elements */
+  color: #ccc;                                         /* details table text color */
+}
+
+.detailstable td {
+  text-align: left;                                    /* align text left */
+  vertical-align: top;                                 /* align top */
+}
+
+.detailstable {
+  width: 100%;                                         /* set to full width of details */
+  padding: 5px;                                        /* add some padding */
+}
+
+.details img {
+	max-width: 100%;                                   /* make sure images don't overflow in width on details */
+}
+
+.descriptiontitle {
+	grid-column: 2;                                    /* column 2 of grid */
+	grid-row: 2;                                       /* row 2 of grid */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+
+.description {
+	color: #ccc;                                       /* text color */
+	grid-column: 2;                                    /* 2nd column of grid */
+	grid-row: 3;                                       /* 3rd row of grid */
+	overflow-y: auto;                                  /* overflow-y automatic (for adding scrollbar) */
+	overflow-x:hidden;                                 /* prevent horizontal scrollbar */
+	padding-left: 10px;                                /* some padding left */
+	padding-right: 10px;                               /* some padding right */
+}
+
+.description img {
+	max-width: 100%;                                   /* make sure images don't overflow in width to prevent scrollbars */
+}
+
+
+.MenuButton {
+  border: none;                                        /* Remove borders */
+  outline: none;                                       /* Remove outline */
+  background-color: #888;                              /* Set a background color */
+  color: #000;                                         /* Text color */
+  padding: 5px;                                        /* Some padding */
+  border-radius: 4px;                                  /* Rounded corners, border */
+  font-size: 20px;                                     /* Increase font size */
+  cursor:pointer;                                         /* Add a mouse pointer on hover */
+  margin-right: 20px;                                  /* to have some space on right side before next element */
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+  text-decoration: none;
+}
+
+.MenuButton:hover {
+  background-color: #777;                              /* Add a dark-grey background on hover */
+  color: #CCC;                                         /* Text color */
+}
+
+a {
+ text-decoration: none;                                /* no text underline in links */
+}
+a:link {
+  color: #CCC;                                         /* unvisited link color */
+}
+a:visited {
+  color: #CCC;                                         /* visited link color */
+}
+a:hover {
+  color: #EEE;                                         /* mouse over link color */
+  text-decoration: underline;                          /* add text underline in links when mouse over */
+}
+a:active {
+  color: #CCC;                                         /* selected link color */
+}
+
+                                                       /* scrollbars W3C standard that is currently Firefox-only */
+* {
+  scrollbar-width: thin;                               /* small width */
+  scrollbar-color: #888 transparent;                   /* trackbar color + transparant background */
+}
+
+                                                       /* scrollbars on Chrome/Edge/Safari */
+*::-webkit-scrollbar {
+  width: 12px;                                         /* small width */
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;                             /* background color track */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #AAA;                              /* background */
+  border-radius: 20px;                                 /* rounded corner, border */
+  border: 3px solid #888;                              /* add the border */
+}
+
+		</style>
+	</head>
+	<body style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.52), rgba(0,0,0,0.73)), url('469f8fd2-3f2b-4838-b714-bfc5d59826de/23f88d62-a3de-4f11-a5d5-091346a77fdc.jpg');">
+		<div class="cards">
+			<div class="card">
+				<div class="title">
+					<h2><button onclick="window.history.back()" class="MenuButton">Back</button><img Height="48" class="lozad" data-src="469f8fd2-3f2b-4838-b714-bfc5d59826de/0b230a60-6340-4b79-9f47-fb9d482700f9.png"/> The Last Stand Legacy Collection</h2>
+				</div>
+				<div class="detailstitle">
+				<H3>Details</H3>
+				</div>
+				<div class="details">
+					<div style="overflow: auto;">
+						<TABLE class="detailstable">
+							<col style="width:50%" />
+							<col style="width:50%" />
+							<TR>
+								<TD style="text-align:center" Colspan="2"><img Height="175" class="lozad" data-src="469f8fd2-3f2b-4838-b714-bfc5d59826de/0e82e126-603e-43ff-92ba-40906ef13674.jpg"/></TD>
+							</TR>
+							<TR>
+								<TD>Playtime</TD>
+								<TD>Not Played</TD>
+							</TR>
+							<TR>
+								<TD>Last Activity</TD>
+								<TD><a href="#quicklink-Never">Never</a> </TD>
+							</TR>
+							<TR>
+								<TD>Added</TD>
+								<TD><a href="#quicklink-14-Aug-25">14-Aug-25</a> 12:24:12</TD>
+							</TR>
+							<TR>
+								<TD>Modified</TD>
+								<TD><a href="#quicklink-08-Sep-25">08-Sep-25</a> 1:47:39</TD>
+							</TR>
+							<TR>
+								<TD>Completion Status</TD>
+								<TD><a href="#quicklink-Not Played">Not Played</a></TD>
+							</TR>
+							<TR>
+								<TD>Library</TD>
+								<TD><a href="#quicklink-Playnite">Playnite</a></TD>
+							</TR>
+							<TR>
+								<TD>Source</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Platform</TD>
+								<TD><a href="#quicklink-PC (Windows)">PC (Windows)</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Release Date</TD>
+								<TD><a href="#quicklink-15-Jul-21">15-Jul-21</a> </TD>
+							</TR>
+							<TR>
+								<TD>Community Score</TD>
+								<TD><a href="default_communityscore_descending_name_ascending.html#quicklink-86">86</a></TD>
+							</TR>
+							<TR>
+								<TD>Critic Score</TD>
+								<TD><a href="default_criticscore_descending_name_ascending.html#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>User Score</TD>
+								<TD><a href="#quicklink-"></a></TD>
+							</TR>
+							<TR>
+								<TD>Genre</TD>
+								<TD><a href="default_genre_ascending_name_ascending.html#quicklink-Action">Action</a><br/><a href="default_genre_ascending_name_ascending.html#quicklink-Adventure">Adventure</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Developer</TD>
+								<TD><a href="default_developer_ascending_name_ascending.html#quicklink-Con Artist Games">Con Artist Games</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Publisher</TD>
+								<TD><a href="default_publisher_ascending_name_ascending.html#quicklink-Armor Games Studios">Armor Games Studios</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Feature</TD>
+								<TD><a href="#quicklink-Achievements">Achievements</a><br/><a href="#quicklink-Cloud saves">Cloud saves</a><br/><a href="#quicklink-Family Sharing">Family Sharing</a><br/><a href="#quicklink-Single Player">Single Player</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Links</TD>
+								<TD><a href="https://steamcommunity.com/app/1615100" target="_blank">Community Hub</a><br/><a href="https://steamcommunity.com/app/1615100/discussions/" target="_blank">Discussions</a><br/><a href="https://steamcommunity.com/app/1615100/guides/" target="_blank">Guides</a><br/><a href="https://store.steampowered.com/news/?appids=1615100" target="_blank">News</a><br/><a href="https://store.steampowered.com/app/1615100" target="_blank">Store Page</a><br/><a href="https://pcgamingwiki.com/api/appid.php?appid=1615100" target="_blank">PCGamingWiki</a><br/><a href="https://steamcommunity.com/stats/1615100/achievements" target="_blank">Achievements</a><br/></TD>
+							</TR>
+							<TR>
+								<TD>Tag</TD>
+								<TD><a href="#quicklink-2D">2D</a><br/><a href="#quicklink-Action">Action</a><br/><a href="#quicklink-Adventure">Adventure</a><br/><a href="#quicklink-Atmospheric">Atmospheric</a><br/><a href="#quicklink-Classic">Classic</a><br/><a href="#quicklink-Gore">Gore</a><br/><a href="#quicklink-Post-Apocalyptic">Post-Apocalyptic</a><br/><a href="#quicklink-Shooter">Shooter</a><br/><a href="#quicklink-Singleplayer">Singleplayer</a><br/><a href="#quicklink-Survival">Survival</a><br/><a href="#quicklink-Survival Horror">Survival Horror</a><br/><a href="#quicklink-Violent">Violent</a><br/><a href="#quicklink-Zombies">Zombies</a><br/></TD>
+							</TR>
+						</TABLE>
+					</div>
+				</div>
+				<div class="descriptiontitle">
+					<H3>Description</H3>
+				</div>
+				<div class="description">
+					Featuring three classic titles with AI upscaled assets, <strong>The Last Stand Legacy Collection</strong> includes The Last Stand, The Last Stand 2, and The Last Stand: Union City, in one comprehensive package.<br><br><span class="bb_img_ctn"><video class="bb_img" autoplay muted loop playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/56ffc996121ed7d6d7d070ab9c27d7b4.poster.avif?t=1739881042" width=614 height=132 ><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/56ffc996121ed7d6d7d070ab9c27d7b4.webm?t=1739881042" type="video/webm; codecs=vp9"><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/56ffc996121ed7d6d7d070ab9c27d7b4.mp4?t=1739881042" type="video/mp4"></video></span><br>The very first game in The Last Stand franchise- play as Jack in the opening days of the zombie apocalypse.<br><br><span class="bb_img_ctn"><video class="bb_img" autoplay muted loop playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/98e75a3a9b5fde3294eeab5f7d6dc054.poster.avif?t=1739881042" width=614 height=180 ><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/98e75a3a9b5fde3294eeab5f7d6dc054.webm?t=1739881042" type="video/webm; codecs=vp9"><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/98e75a3a9b5fde3294eeab5f7d6dc054.mp4?t=1739881042" type="video/mp4"></video></span><br><ul class="bb_ul"><li>Arm yourself with weapons and supplies in the daylight hours.<br></li><li>Support your party of survivors by repairing your barricade.<br></li><li>Defend your encampment from the onslaught of the undead when the sun goes down.</li></ul><br><br><span class="bb_img_ctn"><video class="bb_img" autoplay muted loop playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/95823fb4bd2c2438c6b68751a91de6d5.poster.avif?t=1739881042" width=614 height=132 ><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/95823fb4bd2c2438c6b68751a91de6d5.webm?t=1739881042" type="video/webm; codecs=vp9"><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/95823fb4bd2c2438c6b68751a91de6d5.mp4?t=1739881042" type="video/mp4"></video></span><br>Following the events of The Last Stand, Jack and the remaining survivors will carve a path to the coast before the evacuation leaves them behind.<br><br><span class="bb_img_ctn"><video class="bb_img" autoplay muted loop playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/276adf5748821574767b8ff89cc060dc.poster.avif?t=1739881042" width=614 height=180 ><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/276adf5748821574767b8ff89cc060dc.webm?t=1739881042" type="video/webm; codecs=vp9"><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/276adf5748821574767b8ff89cc060dc.mp4?t=1739881042" type="video/mp4"></video></span><br><ul class="bb_ul"><li>Reach Union City before the military fully quarantines the mainland in 40 days.<br></li><li>Bait zombies towards the killing floor by placing traps each night as you fight for your life.<br></li><li>Survive as long as you can as you scrounge for weapons and survivors in each city.</li></ul><br><br><span class="bb_img_ctn"><video class="bb_img" autoplay muted loop playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/3c85b1ecb8d7aba081df75cabc658aed.poster.avif?t=1739881042" width=614 height=132 ><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/3c85b1ecb8d7aba081df75cabc658aed.webm?t=1739881042" type="video/webm; codecs=vp9"><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/3c85b1ecb8d7aba081df75cabc658aed.mp4?t=1739881042" type="video/mp4"></video></span><br>In the last days before evacuation, you’ll navigate <strong>Union City</strong>, now overrun by the zombie scourge to find your partner and hopefully some safety for you both.<br><br><span class="bb_img_ctn"><video class="bb_img" autoplay muted loop playsinline poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/38c06ffa6e18882a39aab086b213b75b.poster.avif?t=1739881042" width=614 height=180 ><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/38c06ffa6e18882a39aab086b213b75b.webm?t=1739881042" type="video/webm; codecs=vp9"><source src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1615100/extras/38c06ffa6e18882a39aab086b213b75b.mp4?t=1739881042" type="video/mp4"></video></span><br><ul class="bb_ul"><li>Traverse Union City as your customized survivor.<br></li><li>Become strong enough to prevail in the apocalypse by levelling up your skills to fit your playstyle.<br></li><li>Take fate into your own hands and explore the city on your own terms.<br></li><li>Fight off zombies using one of the dozens of unique weapons you'll find on the streets.</li></ul>The Last Stand Legacy Collection features a beautiful visual upgrade to compliment its original gameplay, including AI-upscaled assets, fullscreen support, cloud saving, and achievements. Plus, all of the premium content from Union City is included as part of this release at no extra charge.
+				</div>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js"></script>
+		<script>
+			const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+			observer.observe();
+		</script>
+	</body>	
+</html>
